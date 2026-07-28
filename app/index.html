@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro Mesa Técnica - Ruta Promoción y Mantenimiento</title>
+  <link rel="stylesheet" href="css/theme.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    .container { max-width: 1400px; margin: 0 auto; }
+    .tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+    .tab { background: rgba(255,255,255,0.2); color: white; border: none; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-size: 1rem; font-weight: 500; transition: all 0.3s; }
+    .tab:hover { background: rgba(255,255,255,0.3); }
+    .tab.active { background: white; color: var(--c-primary); }
+    .module { background: white; border-radius: 12px; padding: 30px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); display: none; }
+    .module.active { display: block; }
+    .module h2 { color: var(--c-primary-text); margin-bottom: 20px; padding-bottom: 10px; border-bottom: 3px solid var(--c-primary); }
+    .module h3 { color: #34495e; margin: 20px 0 15px; padding-bottom: 8px; border-bottom: 2px solid #e0e0e0; }
+    .info-box { background: #e8f4fd; border-left: 4px solid #3498db; padding: 15px; margin-bottom: 20px; border-radius: 8px; font-size: 0.9rem; color: #2c3e50; }
+    .info-box.warning { background: #fff3cd; border-left-color: #f39c12; }
+    .info-box.london { background: linear-gradient(135deg, #e8f4fd 0%, #f0e8fd 100%); border-left-color: #8e44ad; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px; }
+    .form-group { display: flex; flex-direction: column; }
+    .form-group.full-width { grid-column: 1 / -1; }
+    label { font-weight: 600; color: #34495e; margin-bottom: 6px; font-size: 0.9rem; }
+    label .required { color: #e74c3c; }
+    input, select, textarea { padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 0.95rem; transition: border-color 0.3s; font-family: inherit; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--c-accent); }
+    textarea { resize: vertical; min-height: 80px; }
+    input[readonly] { background: #f8f9fa; color: #27ae60; font-weight: 600; }
+    .form-actions { margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap; }
+    .filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 20px; padding: 20px; background: #f8f9fa; border-radius: 8px; }
+    .table-container { overflow-x: auto; border-radius: 8px; border: 1px solid #e0e0e0; max-height: 500px; overflow-y: auto; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 25px; }
+    .region-stats { margin-top: 20px; }
+    .region-stat-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 15px; background: #f8f9fa; border-radius: 8px; margin-bottom: 8px; }
+    .region-stat-item .count { font-weight: 700; color: var(--c-primary); }
+    .puntaje-display { display: inline-block; background: #27ae60; color: white; padding: 4px 12px; border-radius: 20px; font-weight: 700; font-size: 1.1rem; }
+    .section-divider { margin: 30px 0; border: none; border-top: 2px dashed #e0e0e0; }
+    @media (max-width: 768px) {
+      body { padding: 10px; }
+      header h1 { font-size: 1.4rem; }
+      .module { padding: 20px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .tabs { justify-content: center; }
+      .tab { padding: 10px 16px; font-size: 0.9rem; }
+      th, td { padding: 8px 6px; font-size: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📋 Registro Mesa Técnica - Salud</h1>
+      <p>Sistema integral: Regiones, Municipios, Morbilidad, Hanlon, DSS, Ruta Materno Perinatal, Ruta Promoción y Mantenimiento y Protocolo de Londres 2024</p>
+    </header>
+    <div class="tabs">
+      <button class="tab active" data-tab="registro">📝 Registro</button>
+      <button class="tab" data-tab="morbilidad">🏥 Servicios y Morbilidad</button>
+      <button class="tab" data-tab="hanlon">📊 Matriz de Hanlon</button>
+      <button class="tab" data-tab="dss">🔍 DSS</button>
+      <button class="tab" data-tab="ruta">🤰 Ruta Materno Perinatal</button>
+      <button class="tab" data-tab="promocion">🌱 Ruta Promoción y Mantenimiento</button>
+      <button class="tab" data-tab="londres">🔬 Protocolo de Londres 2024</button>
+      <button class="tab" data-tab="consulta">🔎 Consulta</button>
+      <button class="tab" data-tab="estadisticas">📈 Estadísticas</button>
+    </div>
+    <!-- MÓDULO REGISTRO -->
+    <div class="module active" id="modulo-registro">
+      <h2>📝 Nuevo Registro de Participante</h2>
+      <form id="form-registro">
+        <div class="form-grid">
+          <div class="form-group"><label>Región en Salud <span class="required">*</span></label><select id="region" required><option value="">Seleccionar región...</option></select></div>
+          <div class="form-group"><label>Municipio <span class="required">*</span></label><select id="municipio" required disabled><option value="">Primero seleccione región...</option></select></div>
+          <div class="form-group"><label>Rol en la mesa técnica <span class="required">*</span></label><select id="rol-mesa" required><option value="">Seleccionar...</option><option value="Coordinador">Coordinador</option><option value="Secretario">Secretario</option><option value="Relator">Relator</option><option value="Participante">Participante</option><option value="Observador">Observador</option><option value="Otro">Otro</option></select></div>
+          <div class="form-group"><label>Nombres y apellidos <span class="required">*</span></label><input type="text" id="nombres" required placeholder="Nombre completo"></div>
+          <div class="form-group"><label>Tipo de documento <span class="required">*</span></label><select id="tipo-doc" required><option value="">Seleccionar...</option><option value="CC">Cédula de Ciudadanía</option><option value="CE">Cédula de Extranjería</option><option value="TI">Tarjeta de Identidad</option><option value="PP">Pasaporte</option></select></div>
+          <div class="form-group"><label>Número de documento <span class="required">*</span></label><input type="text" id="numero-doc" required placeholder="Número de documento"></div>
+          <div class="form-group"><label>Cargo / Rol <span class="required">*</span></label><input type="text" id="cargo" required placeholder="Cargo o rol"></div>
+          <div class="form-group"><label>Institución <span class="required">*</span></label><input type="text" id="institucion" required placeholder="Nombre de la institución"></div>
+          <div class="form-group"><label>Dependencia</label><input type="text" id="dependencia" placeholder="Dependencia o área"></div>
+          <div class="form-group"><label>Teléfono / Celular <span class="required">*</span></label><input type="tel" id="telefono" required placeholder="Número de contacto"></div>
+          <div class="form-group"><label>Correo electrónico <span class="required">*</span></label><input type="email" id="correo" required placeholder="correo@ejemplo.com"></div>
+          <div class="form-group full-width"><label>Observaciones</label><textarea id="observaciones" placeholder="Observaciones adicionales..."></textarea></div>
+        </div>
+        <div class="form-actions"><button type="submit" class="btn btn-primary">💾 Guardar Registro</button><button type="reset" class="btn btn-secondary">🔄 Limpiar</button></div>
+        <div id="status-registro" class="status-message"></div>
+      </form>
+    </div>
+  </div>
+  <script src="js/data.js"></script>
+  <script src="js/firebase_config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

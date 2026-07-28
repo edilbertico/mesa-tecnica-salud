@@ -1,0 +1,31 @@
+{
+  "name": "mesa-tecnica-salud-cundinamarca",
+  "version": "1.0.0",
+  "description": "Sistema de registro para Mesa Técnica - Ruta Promoción y Mantenimiento",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx serve app -l 3000",
+    "build": "echo 'No build required'",
+    "import": "node scripts/import_excel.js",
+    "firebase-login": "firebase login",
+    "firebase-deploy": "firebase deploy",
+    "github-push": "git add . && git commit -m \"Update\" && git push"
+  },
+  "keywords": [
+    "salud",
+    "cundinamarca",
+    "mesa-tecnica",
+    "ruta-promocion",
+    "firebase"
+  ],
+  "author": "Edilberto Morales Vasquez - Secretaría de Salud de Cundinamarca",
+  "license": "MIT",
+  "dependencies": {
+    "firebase": "^10.12.0",
+    "exceljs": "^4.4.0"
+  },
+  "devDependencies": {
+    "serve": "^14.2.0"
+  },
+  "type": "commonjs"
+}
