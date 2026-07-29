@@ -1,183 +1,2295 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Registro Mesa Técnica - Ruta Promoción y Mantenimiento</title>
-    <link rel="stylesheet" href="css/theme.css">
-    <style>
-        :root {
-            --c-primary: #062F5F;
-            --c-accent: #0B4F9E;
-            --c-success: #FCE803;
-            --c-danger: #C8102E;
-            --c-action: #0A8A3F;
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        .container { max-width: 1400px; margin: 0 auto; }
-        .tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
-        .tab { background: rgba(255,255,255,0.2); color: white; border: none; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-size: 1rem; font-weight: 500; transition: all 0.3s; }
-        .tab:hover { background: rgba(255,255,255,0.3); }
-        .tab.active { background: white; color: var(--c-primary); }
-        .module { background: white; border-radius: 12px; padding: 30px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); display: none; }
-        .module.active { display: block; }
-        .module h2 { color: var(--c-primary-text); margin-bottom: 20px; padding-bottom: 10px; border-bottom: 3px solid var(--c-primary); }
-        .module h3 { color: #34495e; margin: 20px 0 15px; padding-bottom: 8px; border-bottom: 2px solid #e0e0e0; }
-        .info-box { background: #e8f4fd; border-left: 4px solid #3498db; padding: 15px; margin-bottom: 20px; border-radius: 8px; font-size: 0.9rem; color: #2c3e50; }
-        .info-box.warning { background: #fff3cd; border-left-color: #f39c12; }
-        .info-box.london { background: linear-gradient(135deg, #e8f4fd 0%, #f0e8fd 100%); border-left-color: #8e44ad; }
-        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px; }
-        .form-group { display: flex; flex-direction: column; }
-        .form-group.full-width { grid-column: 1 / -1; }
-        label { font-weight: 600; color: #34495e; margin-bottom: 6px; font-size: 0.9rem; }
-        label .required { color: #e74c3c; }
-        input, select, textarea { padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 0.95rem; transition: border-color 0.3s; font-family: inherit; }
-        input:focus, select:focus, textarea:focus { outline: none; border-color: var(--c-accent); }
-        textarea { resize: vertical; min-height: 80px; }
-        input[readonly] { background: #f8f9fa; color: #27ae60; font-weight: 600; }
-        .form-actions { margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap; }
-        .filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 20px; padding: 20px; background: #f8f9fa; border-radius: 8px; }
-        .table-container { overflow-x: auto; border-radius: 8px; border: 1px solid #e0e0e0; max-height: 500px; overflow-y: auto; }
-        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 25px; }
-        .region-stats { margin-top: 20px; }
-        .region-stat-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 15px; background: #f8f9fa; border-radius: 8px; margin-bottom: 8px; }
-        .region-stat-item .count { font-weight: 700; color: var(--c-primary); }
-        .puntaje-display { display: inline-block; background: #27ae60; color: white; padding: 4px 12px; border-radius: 20px; font-weight: 700; font-size: 1.1rem; }
-        .section-divider { margin: 30px 0; border: none; border-top: 2px dashed #e0e0e0; }
-        @media (max-width: 768px) {
-            body { padding: 10px; }
-            header h1 { font-size: 1.4rem; }
-            .module { padding: 20px; }
-            .form-grid { grid-template-columns: 1fr; }
-            .tabs { justify-content: center; }
-            .tab { padding: 10px 16px; font-size: 0.9rem; }
-            th, td { padding: 8px 6px; font-size: 0.8rem; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registro Mesa Técnica - Ruta Promoción y Mantenimiento</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+background: linear-gradient(135deg, #0B4F9E 0%, #062F5F 100%);
+min-height: 100vh;
+padding: 20px;
+}
+.container { max-width: 1400px; margin: 0 auto; }
+header { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-bottom: 25px; text-align: center; }
+header h1 { color: #062F5F; font-size: 1.8rem; margin-bottom: 8px; }
+header p { color: #7f8c8d; font-size: 0.95rem; }
+.tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+.tab { background: rgba(255,255,255,0.2); color: white; border: none; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-size: 1rem; font-weight: 500; transition: all 0.3s; }
+.tab:hover { background: rgba(255,255,255,0.3); }
+.tab.active { background: white; color: #0B4F9E; }
+.module { background: white; border-radius: 12px; padding: 30px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); display: none; }
+.module.active { display: block; }
+.module h2 { color: #062F5F; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 3px solid #0B4F9E; }
+.module h3 { color: #062F5F; margin: 20px 0 15px; padding-bottom: 8px; border-bottom: 2px solid #e0e0e0; }
+.info-box { background: #e8f4fd; border-left: 4px solid #0B4F9E; padding: 15px; margin-bottom: 20px; border-radius: 8px; font-size: 0.9rem; color: #062F5F; }
+.info-box.warning { background: #fff3cd; border-left-color: #FCE803; }
+.info-box.london { background: linear-gradient(135deg, #e8f4fd 0%, #f0e8fd 100%); border-left-color: #C8102E; }
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px; }
+.form-group { display: flex; flex-direction: column; }
+.form-group.full-width { grid-column: 1 / -1; }
+label { font-weight: 600; color: #062F5F; margin-bottom: 6px; font-size: 0.9rem; }
+label .required { color: #C8102E; }
+input, select, textarea { padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 0.95rem; transition: border-color 0.3s; font-family: inherit; }
+input:focus, select:focus, textarea:focus { outline: none; border-color: #0B4F9E; }
+textarea { resize: vertical; min-height: 80px; }
+input[readonly] { background: #f8f9fa; color: #0A8A3F; font-weight: 600; }
+.btn { padding: 12px 24px; border: none; border-radius: 8px; cursor: pointer; font-size: 1rem; font-weight: 600; transition: all 0.3s; display: inline-flex; align-items: center; gap: 8px; }
+.btn-primary { background: linear-gradient(135deg, #0B4F9E 0%, #062F5F 100%); color: white; }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4); }
+.btn-danger { background: #C8102E; color: white; padding: 6px 12px; font-size: 0.85rem; }
+.btn-danger:hover { background: #C8102E; }
+.btn-success { background: #0A8A3F; color: white; }
+.btn-success:hover { background: #219a52; }
+.btn-secondary { background: #95a5a6; color: white; }
+.btn-secondary:hover { background: #7f8c8d; }
+.btn-london { background: linear-gradient(135deg, #C8102E 0%, #062F5F 100%); color: white; }
+.btn-london:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(142, 68, 173, 0.4); }
+.form-actions { margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap; }
+.filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 20px; padding: 20px; background: #f8f9fa; border-radius: 8px; }
+.table-container { overflow-x: auto; border-radius: 8px; border: 1px solid #e0e0e0; max-height: 500px; overflow-y: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+th { background: #062F5F; color: white; padding: 12px 10px; text-align: left; font-weight: 600; position: sticky; top: 0; z-index: 10; }
+td { padding: 10px; border-bottom: 1px solid #e0e0e0; }
+tr:hover { background: #f8f9fa; }
+.badge { display: inline-block; padding: 4px 10px; border-radius: 12px; font-size: 0.8rem; font-weight: 600; }
+.badge-region { background: #e8f4fd; color: #0B4F9E; }
+.badge-municipio { background: #f0e8fd; color: #C8102E; }
+.badge-servicio { background: #e8fdf0; color: #0A8A3F; }
+.badge-morbilidad { background: #C8102E; color: #C8102E; }
+.badge-prioridad { background: #fff3cd; color: #FCE803; font-weight: 700; }
+.badge-dss-estructural { background: #C8102E; color: #C8102E; }
+.badge-dss-intermedio { background: #fff3cd; color: #FCE803; }
+.badge-dss-proximal { background: #0A8A3F; color: #0A8A3F; }
+.badge-incidencia-alto { background: #C8102E; color: #C8102E; }
+.badge-incidencia-medio { background: #fff3cd; color: #FCE803; }
+.badge-incidencia-bajo { background: #0A8A3F; color: #0A8A3F; }
+.badge-cumple { background: #0A8A3F; color: #0A8A3F; }
+.badge-cumple-parcial { background: #fff3cd; color: #FCE803; }
+.badge-no-cumple { background: #C8102E; color: #C8102E; }
+.badge-london { background: #f0e8fd; color: #C8102E; }
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 25px; }
+.stat-card { background: linear-gradient(135deg, #0B4F9E 0%, #062F5F 100%); color: white; padding: 20px; border-radius: 12px; text-align: center; }
+.stat-card h3 { font-size: 2rem; margin-bottom: 5px; }
+.stat-card p { font-size: 0.9rem; opacity: 0.9; }
+.stat-card.green { background: linear-gradient(135deg, #0A8A3F 0%, #0A8A3F 100%); }
+.stat-card.orange { background: linear-gradient(135deg, #FCE803 0%, #FCE803 100%); }
+.stat-card.red { background: linear-gradient(135deg, #C8102E 0%, #C8102E 100%); }
+.stat-card.teal { background: linear-gradient(135deg, #0A8A3F 0%, #0A8A3F 100%); }
+.stat-card.purple { background: linear-gradient(135deg, #C8102E 0%, #C8102E 100%); }
+.stat-card.indigo { background: linear-gradient(135deg, #0B4F9E 0%, #0B4F9E 100%); }
+.stat-card.london { background: linear-gradient(135deg, #C8102E 0%, #062F5F 100%); }
+.region-stats { margin-top: 20px; }
+.region-stat-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 15px; background: #f8f9fa; border-radius: 8px; margin-bottom: 8px; }
+.region-stat-item .count { font-weight: 700; color: #0B4F9E; }
+.status-message { padding: 12px 20px; border-radius: 8px; margin-top: 15px; display: none; font-weight: 500; }
+.status-message.success { background: #0A8A3F; color: #0A8A3F; border: 1px solid #c3e6cb; }
+.status-message.error { background: #C8102E; color: #C8102E; border: 1px solid #f5c6cb; }
+.empty-state { text-align: center; padding: 40px; color: #999; }
+.empty-state .icon { font-size: 3rem; margin-bottom: 10px; }
+.selector-persona { background: #f8f9fa; padding: 20px; border-radius: 8px; margin-bottom: 20px; border: 2px dashed #0B4F9E; }
+.selector-persona h3 { margin-top: 0; color: #0B4F9E; }
+.selector-persona.london { border-color: #C8102E; }
+.selector-persona.london h3 { color: #C8102E; }
+.persona-info { background: white; padding: 15px; border-radius: 8px; margin-top: 15px; border-left: 4px solid #0B4F9E; display: none; }
+.persona-info.active { display: block; }
+.persona-info p { margin: 5px 0; font-size: 0.9rem; }
+.persona-info strong { color: #062F5F; }
+.morbilidad-lista { margin-top: 15px; }
+.morbilidad-item { background: #f8f9fa; padding: 12px; border-radius: 8px; margin-bottom: 10px; border-left: 4px solid #0A8A3F; }
+.morbilidad-item-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.morbilidad-item-header strong { color: #062F5F; }
+.morbilidad-item p { margin: 3px 0; font-size: 0.85rem; }
+.hanlon-item { background: #f8f9fa; padding: 12px; border-radius: 8px; margin-bottom: 10px; border-left: 4px solid #FCE803; }
+.hanlon-item-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.hanlon-item-header strong { color: #062F5F; }
+.hanlon-item p { margin: 3px 0; font-size: 0.85rem; }
+.dss-item { background: #f8f9fa; padding: 12px; border-radius: 8px; margin-bottom: 10px; border-left: 4px solid #0A8A3F; }
+.dss-item-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.dss-item-header strong { color: #062F5F; }
+.dss-item p { margin: 3px 0; font-size: 0.85rem; }
+.ruta-item { background: #f8f9fa; padding: 12px; border-radius: 8px; margin-bottom: 10px; border-left: 4px solid #C8102E; }
+.ruta-item-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.ruta-item-header strong { color: #062F5F; }
+.ruta-item p { margin: 3px 0; font-size: 0.85rem; }
+.sintesis-item { background: #fff3cd; padding: 12px; border-radius: 8px; margin-bottom: 10px; border-left: 4px solid #FCE803; }
+.sintesis-item-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.sintesis-item-header strong { color: #062F5F; }
+.sintesis-item p { margin: 3px 0; font-size: 0.85rem; }
+.london-item { background: linear-gradient(135deg, #f8f9fa 0%, #f0e8fd 100%); padding: 15px; border-radius: 8px; margin-bottom: 12px; border-left: 5px solid #C8102E; }
+.london-item-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.london-item-header strong { color: #062F5F; font-size: 1rem; }
+.london-item p { margin: 4px 0; font-size: 0.85rem; color: #062F5F; }
+.london-item .london-detail { background: white; padding: 10px; border-radius: 6px; margin-top: 8px; border: 1px solid #e8e0f0; }
+.london-item .london-detail h5 { color: #C8102E; margin-bottom: 6px; font-size: 0.85rem; }
+.london-item .london-detail p { font-size: 0.82rem; margin: 3px 0; }
+.puntaje-display { display: inline-block; background: #0A8A3F; color: white; padding: 4px 12px; border-radius: 20px; font-weight: 700; font-size: 1.1rem; }
+.section-divider { margin: 30px 0; border: none; border-top: 2px dashed #e0e0e0; }
+.hanlon-calculator { background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); padding: 20px; border-radius: 12px; margin: 20px 0; border: 2px solid #0B4F9E; }
+.hanlon-calculator h4 { color: #0B4F9E; margin-bottom: 15px; }
+.formula-box { background: white; padding: 15px; border-radius: 8px; text-align: center; font-size: 1.1rem; font-weight: 600; color: #062F5F; margin: 10px 0; }
+.formula-box .result { color: #0A8A3F; font-size: 1.5rem; }
+.hanlon-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin: 15px 0; }
+.hanlon-factor { background: white; padding: 15px; border-radius: 8px; text-align: center; border: 2px solid #e0e0e0; }
+.hanlon-factor label { display: block; margin-bottom: 10px; }
+.sub-tabs { display: flex; gap: 10px; margin: 20px 0; flex-wrap: wrap; }
+.sub-tab { background: #f8f9fa; color: #062F5F; border: 2px solid #e0e0e0; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-size: 0.95rem; font-weight: 500; transition: all 0.3s; }
+.sub-tab:hover { background: #e9ecef; }
+.sub-tab.active { background: #0B4F9E; color: white; border-color: #0B4F9E; }
+.sub-module { display: none; }
+.sub-module.active { display: block; }
+.london-header { background: linear-gradient(135deg, #C8102E 0%, #062F5F 100%); color: white; padding: 20px; border-radius: 10px; margin-bottom: 20px; }
+.london-header h3 { color: white; border-bottom-color: rgba(255,255,255,0.3); margin: 0 0 10px 0; }
+.london-header p { opacity: 0.9; font-size: 0.9rem; }
+.london-section { background: #faf8fc; border: 2px solid #e8e0f0; border-radius: 10px; padding: 20px; margin-bottom: 20px; }
+.london-section h4 { color: #C8102E; margin-bottom: 15px; padding-bottom: 8px; border-bottom: 2px solid #e8e0f0; }
+.cinco-porques { background: white; border: 2px solid #d5c8e8; border-radius: 10px; padding: 15px; margin: 10px 0; }
+.cinco-porques h5 { color: #C8102E; margin-bottom: 10px; }
+.porque-row { display: grid; grid-template-columns: 80px 1fr; gap: 10px; align-items: start; margin-bottom: 10px; padding: 8px; background: #faf8fc; border-radius: 6px; }
+.porque-row label { font-weight: 700; color: #C8102E; font-size: 0.85rem; padding-top: 8px; }
+.porque-row textarea { min-height: 50px; }
+.intervencion-row { display: grid; grid-template-columns: 150px 1fr 120px 1fr; gap: 10px; align-items: start; margin-bottom: 10px; padding: 10px; background: #faf8fc; border-radius: 6px; border: 1px solid #e8e0f0; }
+.factor-item { background: white; padding: 10px; border-radius: 8px; margin-bottom: 8px; border-left: 4px solid #C8102E; }
+.factor-item-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.factor-item p { margin: 3px 0; font-size: 0.85rem; }
+.hecho-item { background: white; padding: 10px; border-radius: 8px; margin-bottom: 8px; border-left: 4px solid #0B4F9E; }
+.hecho-item-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.hecho-item p { margin: 3px 0; font-size: 0.85rem; }
+@media (max-width: 768px) {
+body { padding: 10px; }
+header h1 { font-size: 1.4rem; }
+.module { padding: 20px; }
+.form-grid { grid-template-columns: 1fr; }
+.tabs { justify-content: center; }
+.tab { padding: 10px 16px; font-size: 0.9rem; }
+th, td { padding: 8px 6px; font-size: 0.8rem; }
+.hanlon-grid { grid-template-columns: 1fr 1fr; }
+.porque-row { grid-template-columns: 1fr; }
+.intervencion-row { grid-template-columns: 1fr; }
+}
+</style>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>📋 Registro Mesa Técnica - Salud</h>
-            <p>Sistema integral: Regiones, Municipios, Morbilidad, Hanlon, DSS, Ruta Materno Perinatal, Ruta Promoción y Mantenimiento y Protocolo de Londres 2024</p>
-        </header>
-        
-        <div class="tabs">
-            <button class="tab active" data-tab="registro">📝 Registro</button>
-            <button class="tab" data-tab="morbilidad">🏥 Servicios y Morbilidad</button>
-            <button class="tab" data-tab="hanlon">📊 Matriz de Hanlon</button>
-            <button class="tab" data-tab="dss">🔍 DSS</button>
-            <button class="tab" data-tab="ruta">🤰 Ruta Materno Perinatal</button>
-            <button class="tab" data-tab="promocion">🌱 Ruta Promoción y Mantenimiento</button>
-            <button class="tab" data-tab="londres">🔬 Protocolo de Londres 2024</button>
-            <button class="tab" data-tab="consulta">🔎 Consulta</button>
-            <button class="tab" data-tab="estadisticas">📈 Estadísticas</button>
-        </div>
-        
-        <!-- MÓDULO REGISTRO -->
-        <div class="module active" id="modulo-registro">
-            <h2>📝 Nuevo Registro de Participante</h2>
-            <form id="form-registro">
-                <div class="form-grid">
-                    <div class="form-group"><label>Región en Salud <span class="required">*</span></label><select id="region" required><option value="">Seleccionar región...</option></select></div>
-                    <div class="form-group"><label>Municipio <span class="required">*</span></label><select id="municipio" required disabled><option value="">Primero seleccione región...</option></select></div>
-                    <div class="form-group"><label>Rol en la mesa técnica <span class="required">*</span></label><select id="rol-mesa" required><option value="">Seleccionar...</option><option value="Coordinador">Coordinador</option><option value="Secretario">Secretario</option><option value="Relator">Relator</option><option value="Participante">Participante</option><option value="Observador">Observador</option><option value="Otro">Otro</option></select></div>
-                    <div class="form-group"><label>Nombres y apellidos <span class="required">*</span></label><input type="text" id="nombres" required placeholder="Nombre completo"></div>
-                    <div class="form-group"><label>Tipo de documento <span class="required">*</span></label><select id="tipo-doc" required><option value="">Seleccionar...</option><option value="CC">Cédula de Ciudadanía</option><option value="CE">Cédula de Extranjería</option><option value="TI">Tarjeta de Identidad</option><option value="PP">Pasaporte</option></select></div>
-                    <div class="form-group"><label>Número de documento <span class="required">*</span></label><input type="text" id="numero-doc" required placeholder="Número de documento"></div>
-                    <div class="form-group"><label>Cargo / Rol <span class="required">*</span></label><input type="text" id="cargo" required placeholder="Cargo o rol"></div>
-                    <div class="form-group"><label>Institución <span class="required">*</span></label><input type="text" id="institucion" required placeholder="Nombre de la institución"></div>
-                    <div class="form-group"><label>Dependencia</label><input type="text" id="dependencia" placeholder="Dependencia o área"></div>
-                    <div class="form-group"><label>Teléfono / Celular <span class="required">*</span></label><input type="tel" id="telefono" required placeholder="Número de contacto"></div>
-                    <div class="form-group"><label>Correo electrónico <span class="required">*</span></label><input type="email" id="correo" required placeholder="correo@ejemplo.com"></div>
-                    <div class="form-group full-width"><label>Observaciones</label><textarea id="observaciones" placeholder="Observaciones adicionales..."></textarea></div>
-                </div>
-                <div class="form-actions"><button type="submit" class="btn btn-primary">💾 Guardar Registro</button><button type="reset" class="btn btn-secondary">🔄 Limpiar</button></div>
-                <div id="status-registro" class="status-message"></div>
-            </form>
-        </div>
-        
-        <!-- MÓDULO SERVICIOS Y MORBILIDAD -->
-        <div class="module" id="modulo-morbilidad">
-            <h2>🏥 Servicios y Morbilidad</h2>
-            <div class="info-box">
-                <strong>ℹ️ Instrucciones:</strong> Seleccione región, municipio y participante para registrar o consultar información de morbilidad.
-            </div>
-            <form id="form-morbilidad">
-                <div class="form-grid">
-                    <div class="form-group"><label>Región <span class="required">*</span></label><select id="selector-region" required disabled><option value="">Seleccionar región...</option></select></div>
-                    <div class="form-group"><label>Municipio <span class="required">*</span></label><select id="selector-municipio" required disabled><option value="">Seleccionar municipio...</option></select></div>
-                    <div class="form-group"><label>Participante <span class="required">*</span></label><select id="selector-participante" required disabled><option value="">Seleccione participante...</option></select></div>
-                    <div class="form-group full-width"><label>Servicio Hospitalario</label><input type="text" id="servicio-hospitalario" placeholder="Ej: Hospital General de Santander"></div>
-                    <div class="form-group full-width"><label>Causa de Morbilidad</label><input type="text" id="causa-morbilidad" placeholder="Diagnóstico principal"></div>
-                    <div class="form-group"><label>Frecuencia de Casos</label><input type="number" id="frecuencia-casos" min="1" value="1"></div>
-                    <div class="form-group full-width"><label>Observaciones</label><textarea id="observaciones-morbilidad" placeholder="Detalles adicionales..."></textarea></div>
-                </div>
-                <div class="form-actions"><button type="submit" class="btn btn-primary">💾 Guardar Morbilidad</button><button type="button" id="limpiar-morbilidad" class="btn btn-secondary">🔄 Limpiar</button></div>
-                <div id="status-morbilidad" class="status-message"></div>
-            </form>
-        </div>
-        
-        <!-- MÓDULO MATRIZ DE HANLON -->
-        <div class="module" id="modulo-hanlon">
-            <h2>📊 Matriz de Hanlon</h2>
-            <div class="info-box">
-                <strong>ℹ️ Instrucciones:</strong> Seleccione región, municipio y participante para evaluar la matriz de Hanlon.
-            </div>
-            <form id="form-hanlon">
-                <div class="form-grid">
-                    <div class="form-group"><label>Región <span class="required">*</span></label><select id="hanlon-selector-region" required disabled><option value="">Seleccionar región...</option></select></div>
-                    <div class="form-group"><label>Municipio <span class="required">*</span></label><select id="hanlon-selector-municipio" required disabled><option value="">Seleccionar municipio...</option></select></div>
-                    <div class="form-group"><label>Participante <span class="required">*</span></label><select id="hanlon-selector-participante" required disabled><option value="">Seleccione participante...</option></select></div>
-                    <div class="form-group full-width"><label>Observaciones</label><textarea id="hanlon-observaciones" placeholder="Detalles de la matriz..."></textarea></div>
-                </div>
-                <div class="form-actions">
-                    <button type="submit" class="btn btn-primary">💾 Guardar Hanlon</button>
-                </div>
-                <div id="status-hanlon" class="status-message"></div>
-            </form>
-        </div>
-        
-        <!-- MÓDULO DSS -->
-        <div class="module" id="modulo-dss">
-            <h2>🔍 DSS</h2>
-            <p>Módulo en desarrollo.</p>
-        </div>
-        
-        <!-- MÓDULO RUTA MATERNO PERINATAL -->
-        <div class="module" id="modulo-ruta">
-            <h2>🤰 Ruta Materno Perinatal</h2>
-            <p>Módulo en desarrollo.</p>
-        </div>
-        
-        <!-- MÓDULO RUTA PROMOCIÓN Y MANTENIMIENTO -->
-        <div class="module" id="modulo-promocion">
-            <h2>🌱 Ruta Promoción y Mantenimiento</h2>
-            <p>Módulo en desarrollo.</p>
-        </div>
-        
-        <!-- MÓDULO PROTOCOLO DE LONDRES 2024 -->
-        <div class="module" id="modulo-londres">
-            <h2>🔬 Protocolo de Londres 2024</h2>
-            <p>Módulo en desarrollo.</p>
-        </div>
-        
-        <!-- MÓDULO CONSULTA -->
-        <div class="module" id="modulo-consulta">
-            <h2>🔎 Consulta</h2>
-            <p>Módulo en desarrollo.</p>
-        </div>
-        
-        <!-- MÓDULO ESTADÍSTICAS -->
-        <div class="module" id="modulo-estadisticas">
-            <h2>📈 Estadísticas</h2>
-            <p>Módulo en desarrollo.</p>
-        </div>
-    </div>
-    
-    <script src="js/data.js"></script>
-    <script src="js/firebase_config.js"></script>
-    <script src="js/app.js"></script>
-    <script src="js/morbilidad.js"></script>
+<div class="container">
+<header>
+<h1>📋 Registro Mesa Técnica - Salud</h1>
+<p>Sistema integral: Regiones, Municipios, Morbilidad, Hanlon, DSS, Ruta Materno Perinatal, Ruta Promoción y Mantenimiento y Protocolo de Londres 2024</p>
+</header>
+<div class="tabs">
+<button class="tab active" data-tab="registro">📝 Registro</button>
+<button class="tab" data-tab="morbilidad">🏥 Servicios y Morbilidad</button>
+<button class="tab" data-tab="hanlon">📊 Matriz de Hanlon</button>
+<button class="tab" data-tab="dss">🔍 DSS</button>
+<button class="tab" data-tab="ruta">🤰 Ruta Materno Perinatal</button>
+<button class="tab" data-tab="promocion">🌱 Ruta Promoción y Mantenimiento</button>
+<button class="tab" data-tab="londres">🔬 Protocolo de Londres 2024</button>
+    <button class="tab" data-tab="pic">📦 Oferta PIC</button>
+<button class="tab" data-tab="consulta">🔎 Consulta</button>
+<button class="tab" data-tab="estadisticas">📈 Estadísticas</button>
+<button class="tab" data-tab="dashboards">📊 Dashboards</button>
+</div>
+
+<!-- MÓDULO REGISTRO -->
+<div class="module active" id="modulo-registro">
+<h2>📝 Nuevo Registro de Participante</h2>
+<form id="form-registro">
+<div class="form-grid">
+<div class="form-group"><label>Región en Salud <span class="required">*</span></label><select id="region" required><option value="">Seleccionar región...</option></select></div>
+<div class="form-group"><label>Municipio <span class="required">*</span></label><select id="municipio" required disabled><option value="">Primero seleccione región...</option></select></div>
+<div class="form-group"><label>Rol en la mesa técnica <span class="required">*</span></label><select id="rol-mesa" required><option value="">Seleccionar...</option><option value="Coordinador">Coordinador</option><option value="Secretario">Secretario</option><option value="Relator">Relator</option><option value="Participante">Participante</option><option value="Observador">Observador</option><option value="Otro">Otro</option></select></div>
+<div class="form-group"><label>Nombres y apellidos <span class="required">*</span></label><input type="text" id="nombres" required placeholder="Nombre completo"></div>
+<div class="form-group"><label>Tipo de documento <span class="required">*</span></label><select id="tipo-doc" required><option value="">Seleccionar...</option><option value="CC">Cédula de Ciudadanía</option><option value="CE">Cédula de Extranjería</option><option value="TI">Tarjeta de Identidad</option><option value="PP">Pasaporte</option></select></div>
+<div class="form-group"><label>Número de documento <span class="required">*</span></label><input type="text" id="numero-doc" required placeholder="Número de documento"></div>
+<div class="form-group"><label>Cargo / Rol <span class="required">*</span></label><input type="text" id="cargo" required placeholder="Cargo o rol"></div>
+<div class="form-group"><label>Institución <span class="required">*</span></label><input type="text" id="institucion" required placeholder="Nombre de la institución"></div>
+<div class="form-group"><label>Dependencia</label><input type="text" id="dependencia" placeholder="Dependencia o área"></div>
+<div class="form-group"><label>Teléfono / Celular <span class="required">*</span></label><input type="tel" id="telefono" required placeholder="Número de contacto"></div>
+<div class="form-group"><label>Correo electrónico <span class="required">*</span></label><input type="email" id="correo" required placeholder="correo@ejemplo.com"></div>
+<div class="form-group full-width"><label>Observaciones</label><textarea id="observaciones" placeholder="Observaciones adicionales..."></textarea></div>
+</div>
+<div class="form-actions"><button type="submit" class="btn btn-primary">💾 Guardar Registro</button><button type="reset" class="btn btn-secondary">🔄 Limpiar</button></div>
+<div id="status-registro" class="status-message"></div>
+</form>
+</div>
+
+<!-- MÓDULO SERVICIOS Y MORBILIDAD -->
+<div class="module" id="modulo-morbilidad">
+<h2>🏥 Servicios y Morbilidad</h2>
+<div class="selector-persona">
+<h3>👤 Seleccionar Participante</h3>
+<div class="form-grid">
+<div class="form-group"><label>Región</label><select id="selector-region"><option value="todas">Todas las regiones</option></select></div>
+<div class="form-group"><label>Municipio</label><select id="selector-municipio"><option value="todos">Todos los municipios</option></select></div>
+<div class="form-group full-width"><label>Participante <span class="required">*</span></label><select id="selector-participante" required><option value="">Seleccione participante...</option></select></div>
+</div>
+<div id="persona-info" class="persona-info"></div>
+</div>
+<form id="form-morbilidad">
+<h3>📋 Información de Servicio y Morbilidad</h3>
+<div class="form-grid">
+<div class="form-group"><label>Servicio hospitalario <span class="required">*</span></label><select id="servicio-hospitalario" required><option value="">Seleccionar...</option><option value="Urgencias">Urgencias</option><option value="Hospitalización">Hospitalización</option><option value="Cirugía">Cirugía</option><option value="Consulta externa">Consulta externa</option><option value="UCI">UCI</option><option value="Maternidad">Maternidad</option><option value="Neonatología">Neonatología</option><option value="Pediatría">Pediatría</option><option value="Otro">Otro</option></select></div>
+<div class="form-group"><label>Servicio habilitado o priorizado <span class="required">*</span></label><select id="servicio-habilitado" required><option value="">Seleccionar...</option><option value="Habilitado">Habilitado</option><option value="Priorizado">Priorizado</option><option value="No habilitado">No habilitado</option></select></div>
+<div class="form-group"><label>Fuente de información <span class="required">*</span></label><select id="fuente-info" required><option value="">Seleccionar...</option><option value="Historia clínica">Historia clínica</option><option value="SIVIGILA">SIVIGILA</option><option value="RIPS">RIPS</option><option value="Registros institucionales">Registros institucionales</option><option value="Encuesta">Encuesta</option><option value="Otro">Otro</option></select></div>
+<div class="form-group"><label>Causa de morbilidad <span class="required">*</span></label><input type="text" id="causa-morbilidad" required placeholder="Ej: Enfermedad respiratoria aguda"></div>
+<div class="form-group"><label>Frecuencia o número de casos <span class="required">*</span></label><input type="number" id="frecuencia-casos" required min="0" placeholder="0"></div>
+<div class="form-group"><label>Orden de frecuencia <span class="required">*</span></label><input type="number" id="orden-frecuencia" required min="1" placeholder="1"></div>
+<div class="form-group full-width"><label>Observaciones</label><textarea id="observaciones-morbilidad" placeholder="Observaciones sobre el servicio o morbilidad..."></textarea></div>
+</div>
+<div class="form-actions"><button type="submit" class="btn btn-primary">💾 Guardar Registro de Morbilidad</button><button type="reset" class="btn btn-secondary">🔄 Limpiar</button></div>
+<div id="status-morbilidad" class="status-message"></div>
+</form>
+<hr class="section-divider">
+<h3>📊 Registros de Morbilidad del Participante</h3>
+<div id="morbilidad-lista" class="morbilidad-lista"><div class="empty-state"><div class="icon">📭</div><p>Seleccione un participante</p></div></div>
+</div>
+
+<!-- MÓDULO MATRIZ DE HANLON -->
+<div class="module" id="modulo-hanlon">
+<h2>📊 Matriz de Hanlon - Priorización de Problemas</h2>
+<div class="selector-persona">
+<h3>👤 Seleccionar Participante y Registro de Morbilidad</h3>
+<div class="form-grid">
+<div class="form-group"><label>Región</label><select id="hanlon-selector-region"><option value="todas">Todas las regiones</option></select></div>
+<div class="form-group"><label>Municipio</label><select id="hanlon-selector-municipio"><option value="todos">Todos los municipios</option></select></div>
+<div class="form-group"><label>Participante <span class="required">*</span></label><select id="hanlon-selector-participante" required><option value="">Seleccione participante...</option></select></div>
+<div class="form-group full-width"><label>Registro de Morbilidad <span class="required">*</span></label><select id="hanlon-selector-morbilidad" required disabled><option value="">Primero seleccione un participante...</option></select></div>
+</div>
+<div id="hanlon-morbilidad-info" class="persona-info"></div>
+</div>
+<form id="form-hanlon">
+<h3>🧮 Factores de la Matriz de Hanlon</h3>
+<div class="hanlon-calculator">
+<h4>🧮 Calculadora de Puntaje Hanlon</h4>
+<div class="formula-box">Fórmula: <strong>Puntaje = A + (B × C × D)</strong><div class="result" id="hanlon-puntaje-preview">Puntaje: 0</div></div>
+<div class="hanlon-grid">
+<div class="hanlon-factor"><label>A. Magnitud del problema <span class="required">*</span><br><small>0-10</small></label><select id="hanlon-magnitud" required><option value="">Seleccionar...</option></select></div>
+<div class="hanlon-factor"><label>B. Severidad o gravedad <span class="required">*</span><br><small>0-10</small></label><select id="hanlon-severidad" required><option value="">Seleccionar...</option></select></div>
+<div class="hanlon-factor"><label>C. Eficacia de la solución <span class="required">*</span><br><small>0-10</small></label><select id="hanlon-eficacia" required><option value="">Seleccionar...</option></select></div>
+<div class="hanlon-factor"><label>D. Factibilidad de la intervención <span class="required">*</span><br><small>0-10</small></label><select id="hanlon-factibilidad" required><option value="">Seleccionar...</option></select></div>
+</div>
+</div>
+<div class="form-grid">
+<div class="form-group"><label>Puntaje Final</label><input type="text" id="hanlon-puntaje-final" readonly></div>
+<div class="form-group"><label>Orden de Prioridad</label><input type="text" id="hanlon-orden-prioridad" readonly></div>
+<div class="form-group"><label>Problema trazador seleccionado <span class="required">*</span></label><select id="hanlon-trazador" required><option value="">Seleccionar...</option><option value="Sí">Sí</option><option value="No">No</option></select></div>
+<div class="form-group full-width"><label>Observaciones</label><textarea id="hanlon-observaciones" placeholder="Observaciones..."></textarea></div>
+</div>
+<div class="form-actions"><button type="submit" class="btn btn-primary">💾 Guardar Matriz de Hanlon</button><button type="reset" class="btn btn-secondary">🔄 Limpiar</button></div>
+<div id="status-hanlon" class="status-message"></div>
+</form>
+<hr class="section-divider">
+<h3>📊 Registros de Matriz de Hanlon del Participante</h3>
+<div id="hanlon-lista" class="morbilidad-lista"><div class="empty-state"><div class="icon">📭</div><p>Seleccione un participante</p></div></div>
+</div>
+
+<!-- MÓDULO DSS -->
+<div class="module" id="modulo-dss">
+<h2>🔍 DSS - Determinantes Sociales de la Salud</h2>
+<div class="info-box"><strong>📌 Instrucciones:</strong> Identifique los Determinantes Sociales de la Salud relacionados con el problema trazador priorizado en la Matriz de Hanlon.</div>
+<div class="selector-persona">
+<h3>👤 Seleccionar Problema Trazador</h3>
+<div class="form-grid">
+<div class="form-group"><label>Región</label><select id="dss-selector-region"><option value="todas">Todas las regiones</option></select></div>
+<div class="form-group"><label>Municipio</label><select id="dss-selector-municipio"><option value="todos">Todos los municipios</option></select></div>
+<div class="form-group"><label>Participante <span class="required">*</span></label><select id="dss-selector-participante" required><option value="">Seleccione participante...</option></select></div>
+<div class="form-group full-width"><label>Problema Trazador <span class="required">*</span></label><select id="dss-selector-trazador" required disabled><option value="">Primero seleccione un participante...</option></select></div>
+</div>
+<div id="dss-trazador-info" class="persona-info"></div>
+</div>
+<form id="form-dss">
+<h3>📋 Registro de Determinante Social de la Salud</h3>
+<div class="form-grid">
+<div class="form-group"><label>Clasificación del DSS <span class="required">*</span></label><select id="dss-clasificacion" required><option value="">Seleccionar...</option><option value="Estructural">Estructural</option><option value="Intermedio">Intermedio</option><option value="Proximal">Proximal</option></select></div>
+<div class="form-group"><label>Evidencia o fuente de información <span class="required">*</span></label><select id="dss-evidencia" required><option value="">Seleccionar...</option><option value="Entrevista al paciente/familia">Entrevista al paciente/familia</option><option value="Historia clínica">Historia clínica</option><option value="RIPS">RIPS</option><option value="Reporte de evento adverso">Reporte de evento adverso</option><option value="Entrevista al personal">Entrevista al personal</option><option value="Observación directa">Observación directa</option><option value="Auditoría clínica">Auditoría clínica</option><option value="Comité de seguridad del paciente">Comité de seguridad del paciente</option><option value="Reporte estadístico">Reporte estadístico</option></select></div>
+<div class="form-group"><label>Relación con el problema trazador <span class="required">*</span></label><select id="dss-relacion" required><option value="">Seleccionar...</option><option value="Directa">Directa</option><option value="Indirecta">Indirecta</option><option value="Contribuyente">Contribuyente</option><option value="Condicionante">Condicionante</option><option value="Por confirmar">Por confirmar</option></select></div>
+<div class="form-group"><label>Nivel de incidencia <span class="required">*</span></label><select id="dss-incidencia" required><option value="">Seleccionar...</option><option value="Alto">Alto</option><option value="Medio">Medio</option><option value="Bajo">Bajo</option></select></div>
+<div class="form-group"><label>Preliminar <span class="required">*</span></label><select id="dss-preliminar" required><option value="">Seleccionar...</option><option value="Sí">Sí</option><option value="No">No</option></select></div>
+<div class="form-group full-width"><label>Barrera identificada <span class="required">*</span></label><textarea id="dss-barrera" required placeholder="Describa la barrera..."></textarea></div>
+<div class="form-group full-width"><label>Oportunidad de mejora <span class="required">*</span></label><textarea id="dss-oportunidad" required placeholder="Describa la oportunidad..."></textarea></div>
+<div class="form-group full-width"><label>Observaciones</label><textarea id="dss-observaciones" placeholder="Observaciones adicionales..."></textarea></div>
+</div>
+<div class="form-actions"><button type="submit" class="btn btn-primary">💾 Guardar DSS</button><button type="reset" class="btn btn-secondary">🔄 Limpiar</button></div>
+<div id="status-dss" class="status-message"></div>
+</form>
+<hr class="section-divider">
+<h3>📊 DSS Registrados</h3>
+<div id="dss-lista" class="morbilidad-lista"><div class="empty-state"><div class="icon">📭</div><p>Seleccione un problema trazador</p></div></div>
+</div>
+
+<!-- MÓDULO RUTA MATERNO PERINATAL -->
+<div class="module" id="modulo-ruta">
+<h2>🤰 Ruta Materno Perinatal</h2>
+<div class="info-box"><strong>📌 Instrucciones:</strong> Analice el cumplimiento de las atenciones clave de la Ruta Materno Perinatal frente al problema trazador priorizado.</div>
+<div class="selector-persona">
+<h3>👤 Seleccionar Problema Trazador</h3>
+<div class="form-grid">
+<div class="form-group"><label>Región</label><select id="ruta-selector-region"><option value="todas">Todas las regiones</option></select></div>
+<div class="form-group"><label>Municipio</label><select id="ruta-selector-municipio"><option value="todos">Todos los municipios</option></select></div>
+<div class="form-group"><label>Participante <span class="required">*</span></label><select id="ruta-selector-participante" required><option value="">Seleccione participante...</option></select></div>
+<div class="form-group full-width"><label>Problema Trazador <span class="required">*</span></label><select id="ruta-selector-trazador" required disabled><option value="">Primero seleccione un participante...</option></select></div>
+</div>
+<div id="ruta-trazador-info" class="persona-info"></div>
+</div>
+<form id="form-ruta">
+<h3>📋 Registro de Atención de la Ruta Materno Perinatal</h3>
+<div class="form-grid">
+<div class="form-group"><label>Momento de la ruta <span class="required">*</span></label><select id="ruta-momento" required><option value="">Seleccionar...</option></select></div>
+<div class="form-group"><label>Actividad esperada <span class="required">*</span></label><select id="ruta-actividad" required disabled><option value="">Primero seleccione momento...</option></select></div>
+<div class="form-group"><label>Atención clave</label><select id="ruta-atencion"><option value="">Seleccionar...</option><option value="Consejería anticonceptiva">Consejería anticonceptiva</option><option value="Identificación de riesgos">Identificación de riesgos</option><option value="Canalización efectiva">Canalización efectiva</option></select></div>
+<div class="form-group"><label>Indicador de seguimiento</label><select id="ruta-indicador"><option value="">Seleccionar...</option><option value="Cobertura de anticoncepción">Cobertura de anticoncepción</option><option value="Demanda insatisfecha de anticoncepción">Demanda insatisfecha</option><option value="Seguimiento post entrega del método">Seguimiento post entrega</option></select></div>
+<div class="form-group"><label>Meta establecida</label><input type="text" id="ruta-meta-establecida" placeholder="Meta esperada"></div>
+<div class="form-group"><label>Meta alcanzada</label><input type="text" id="ruta-meta-alcanzada" placeholder="Resultado logrado"></div>
+<div class="form-group"><label>Brecha (calculada)</label><input type="text" id="ruta-brecha" readonly></div>
+<div class="form-group"><label>Semáforo</label><select id="ruta-semaforo"><option value="">Seleccionar...</option><option value="Azul / verde">Azul / verde</option><option value="Turquesa claro">Turquesa claro</option><option value="Amarillo suave">Amarillo suave</option></select></div>
+<div class="form-group"><label>Evidencia <span class="required">*</span></label><select id="ruta-evidencia" required><option value="">Seleccionar...</option><option value="Historia clínica">Historia clínica</option><option value="RIPS">RIPS</option><option value="Reporte de evento adverso">Reporte de evento adverso</option><option value="Entrevista al paciente/familia">Entrevista al paciente/familia</option><option value="Entrevista al personal">Entrevista al personal</option><option value="Observación directa">Observación directa</option><option value="Auditoría clínica">Auditoría clínica</option><option value="Comité de seguridad del paciente">Comité de seguridad del paciente</option><option value="Reporte estadístico">Reporte estadístico</option><option value="Base de datos institucional">Base de datos institucional</option><option value="Otra fuente oficial">Otra fuente oficial</option></select></div>
+<div class="form-group"><label>Cumplimiento <span class="required">*</span></label><select id="ruta-cumplimiento" required><option value="">Seleccionar...</option><option value="Cumple">Cumple</option><option value="Cumple parcialmente">Cumple parcialmente</option><option value="No cumple">No cumple</option><option value="No aplica">No aplica</option></select></div>
+<div class="form-group full-width"><label>Brecha identificada</label><textarea id="ruta-brecha-identificada" placeholder="Diferencia entre lo esperado y lo observado..."></textarea></div>
+<div class="form-group full-width"><label>Barrera de acceso o continuidad</label><select id="ruta-barrera"><option value="">Seleccionar...</option><option value="Barreras geográficas o de transporte">Barreras geográficas o de transporte</option><option value="Barreras económicas o financieras">Barreras económicas o financieras</option><option value="Barreras administrativas o burocráticas">Barreras administrativas o burocráticas</option><option value="Barreras culturales o lingüísticas">Barreras culturales o lingüísticas</option><option value="Barreras de disponibilidad de recursos">Barreras de disponibilidad de recursos</option><option value="Barreras de oportunidad o tiempos de espera">Barreras de oportunidad o tiempos de espera</option><option value="Barreras tecnológicas o de información">Barreras tecnológicas o de información</option><option value="Barreras normativas o legales">Barreras normativas o legales</option><option value="Barreras de calidad o seguridad">Barreras de calidad o seguridad</option><option value="Barreras de aceptabilidad o percepción">Barreras de aceptabilidad o percepción</option><option value="Barreras físicas o de infraestructura">Barreras físicas o de infraestructura</option><option value="Barreras epidemiológicas">Barreras epidemiológicas</option><option value="Barreras de articulación de la red">Barreras de articulación de la red</option><option value="Barreras de género o discriminación">Barreras de género o discriminación</option><option value="Barreras de información o alfabetización">Barreras de información o alfabetización</option><option value="Barreras laborales u organizacionales">Barreras laborales u organizacionales</option></select></div>
+<div class="form-group"><label>Determinante relacionado</label><select id="ruta-determinante"><option value="">Seleccionar...</option><option value="Determinante estructural">Determinante estructural</option><option value="Determinante intermedio">Determinante intermedio</option><option value="Determinante proximal">Determinante proximal</option><option value="No identificado">No identificado</option></select></div>
+<div class="form-group"><label>Relación con el problema trazador</label><select id="ruta-relacion-trazador"><option value="">Seleccionar...</option><option value="Directa">Directa</option><option value="Indirecta">Indirecta</option><option value="Contribuyente">Contribuyente</option><option value="Condicionante">Condicionante</option></select></div>
+<div class="form-group"><label>Nivel de criticidad</label><select id="ruta-criticidad"><option value="">Seleccionar...</option><option value="Alto">Alto</option><option value="Medio">Medio</option><option value="Bajo">Bajo</option></select></div>
+<div class="form-group full-width"><label>Oportunidad de mejora</label><textarea id="ruta-oportunidad" placeholder="Acción concreta..."></textarea></div>
+<div class="form-group"><label>Responsable sugerido</label><input type="text" id="ruta-responsable" placeholder="Responsable"></div>
+<div class="form-group full-width"><label>Observaciones</label><textarea id="ruta-observaciones" placeholder="Observaciones..."></textarea></div>
+</div>
+<div class="form-actions"><button type="submit" class="btn btn-primary">💾 Guardar Registro</button><button type="reset" class="btn btn-secondary">🔄 Limpiar</button></div>
+<div id="status-ruta" class="status-message"></div>
+</form>
+<hr class="section-divider">
+<h3>📊 Registros de Ruta Materno Perinatal</h3>
+<div id="ruta-lista" class="morbilidad-lista"><div class="empty-state"><div class="icon">📭</div><p>Seleccione un problema trazador</p></div></div>
+</div>
+
+<!-- MÓDULO RUTA PROMOCIÓN Y MANTENIMIENTO -->
+<div class="module" id="modulo-promocion">
+<h2>🌱 Ruta Promoción y Mantenimiento</h2>
+<div class="info-box"><strong>📌 Instrucciones:</strong> Esta sección permite analizar las atenciones de la Ruta Integral de Atención para la Promoción y Mantenimiento de la Salud, de acuerdo con la Resolución 3280 de 2018.</div>
+<div class="sub-tabs">
+<button class="sub-tab active" data-subtab="registro-promocion">📝 Registro de Atenciones</button>
+<button class="sub-tab" data-subtab="sintesis-promocion">📊 Síntesis de Brechas</button>
+</div>
+<div class="sub-module active" id="sub-modulo-registro-promocion">
+<div class="selector-persona">
+<h3>👤 Seleccionar Problema Trazador</h3>
+<div class="form-grid">
+<div class="form-group"><label>Región</label><select id="promocion-selector-region"><option value="todas">Todas las regiones</option></select></div>
+<div class="form-group"><label>Municipio</label><select id="promocion-selector-municipio"><option value="todos">Todos los municipios</option></select></div>
+<div class="form-group"><label>Participante <span class="required">*</span></label><select id="promocion-selector-participante" required><option value="">Seleccione participante...</option></select></div>
+<div class="form-group full-width"><label>Problema Trazador <span class="required">*</span></label><select id="promocion-selector-trazador" required disabled><option value="">Primero seleccione un participante...</option></select></div>
+</div>
+<div id="promocion-trazador-info" class="persona-info"></div>
+</div>
+<form id="form-promocion">
+<h3>📋 Registro de Atención - Ruta Promoción y Mantenimiento</h3>
+<div class="form-grid">
+<div class="form-group"><label>Momento / curso de vida <span class="required">*</span></label><select id="promocion-momento" required><option value="">Seleccionar...</option></select></div>
+<div class="form-group"><label>Atención clave <span class="required">*</span></label><select id="promocion-atencion" required disabled><option value="">Primero seleccione momento...</option></select></div>
+<div class="form-group"><label>Actividad esperada <span class="required">*</span></label><select id="promocion-actividad" required disabled><option value="">Primero seleccione atención clave...</option></select></div>
+<div class="form-group"><label>Indicador de seguimiento</label><input type="text" id="promocion-indicador" placeholder="Indicador"></div>
+<div class="form-group"><label>Meta establecida</label><input type="text" id="promocion-meta-establecida" placeholder="Meta institucional"></div>
+<div class="form-group"><label>Meta alcanzada</label><input type="text" id="promocion-meta-alcanzada" placeholder="Resultado logrado"></div>
+<div class="form-group"><label>Brecha (calculada)</label><input type="text" id="promocion-brecha" readonly></div>
+<div class="form-group"><label>Semáforo</label><select id="promocion-semaforo"><option value="">Seleccionar...</option><option value="Verde - meta cumplida">Verde - meta cumplida</option><option value="Amarillo - brecha moderada">Amarillo - brecha moderada</option><option value="Rojo - brecha crítica">Rojo - brecha crítica</option></select></div>
+<div class="form-group"><label>Evidencia o fuente de verificación <span class="required">*</span></label><select id="promocion-evidencia" required><option value="">Seleccionar...</option><option value="Documento">Documento</option><option value="Registro RIPS">Registro RIPS</option><option value="Historia clínica">Historia clínica</option><option value="Reporte o base de datos">Reporte o base de datos</option><option value="Evidencias físicas">Evidencias físicas</option><option value="Actas de comité">Actas de comité</option><option value="Informes técnicos">Informes técnicos</option><option value="Reportes a autoridades sanitarias">Reportes a autoridades sanitarias</option><option value="Epicrisis">Epicrisis</option><option value="Consentimientos informados">Consentimientos informados</option><option value="Órdenes médicas">Órdenes médicas</option><option value="Otros">Otros</option></select></div>
+<div class="form-group"><label>Cumplimiento <span class="required">*</span></label><select id="promocion-cumplimiento" required><option value="">Seleccionar...</option><option value="Cumple">Cumple</option><option value="Cumple parcial">Cumple parcial</option><option value="No Cumple">No Cumple</option><option value="No Aplica">No Aplica</option></select></div>
+<div class="form-group full-width"><label>Brecha identificada</label><textarea id="promocion-brecha-identificada" placeholder="Describa la brecha..."></textarea></div>
+<div class="form-group full-width"><label>Barrera de acceso o continuidad</label><select id="promocion-barrera"><option value="">Seleccionar...</option><option value="Abandono del tratamiento">Abandono del tratamiento</option><option value="Acceso restringido por aseguramiento">Acceso restringido por aseguramiento</option><option value="Alta demanda de servicios">Alta demanda de servicios</option><option value="Barrera administrativa">Barrera administrativa</option><option value="Barrera cultural">Barrera cultural</option><option value="Barrera económica">Barrera económica</option><option value="Barrera geográfica">Barrera geográfica</option><option value="Barrera institucional">Barrera institucional</option><option value="Desabastecimiento de medicamentos">Desabastecimiento de medicamentos</option><option value="Escasez de personal">Escasez de personal</option><option value="Falta de infraestructura">Falta de infraestructura</option><option value="Fallas de comunicación">Fallas de comunicación</option><option value="Demora en atención de urgencias">Demora en atención de urgencias</option><option value="Diagnóstico tardío">Diagnóstico tardío</option><option value="Distancia al prestador">Distancia al prestador</option><option value="Vulnerabilidad social">Vulnerabilidad social</option></select></div>
+<div class="form-group"><label>Determinante relacionado <span class="required">*</span></label><select id="promocion-determinante" required><option value="">Seleccionar...</option><option value="Determinante estructural">Determinante estructural</option><option value="Determinante intermedio">Determinante intermedio</option><option value="Determinante proximal">Determinante proximal</option><option value="No identificado">No identificado</option></select></div>
+<div class="form-group"><label>Relación con el problema trazador <span class="required">*</span></label><select id="promocion-relacion-trazador" required><option value="">Seleccionar...</option><option value="Directa">Directa</option><option value="Indirecta">Indirecta</option><option value="Contribuyente">Contribuyente</option><option value="Condicionante">Condicionante</option><option value="Por confirmar">Por confirmar</option></select></div>
+<div class="form-group"><label>Nivel de criticidad <span class="required">*</span></label><select id="promocion-criticidad" required><option value="">Seleccionar...</option><option value="Alto">Alto</option><option value="Medio">Medio</option><option value="Bajo">Bajo</option></select></div>
+<div class="form-group full-width"><label>Oportunidad de mejora</label><textarea id="promocion-oportunidad" placeholder="Acción concreta..."></textarea></div>
+<div class="form-group"><label>Responsable sugerido</label><input type="text" id="promocion-responsable" placeholder="Área o cargo"></div>
+<div class="form-group full-width"><label>Observaciones</label><textarea id="promocion-observaciones" placeholder="Observaciones..."></textarea></div>
+</div>
+<div class="form-actions"><button type="submit" class="btn btn-primary">💾 Guardar Registro</button><button type="reset" class="btn btn-secondary">🔄 Limpiar</button></div>
+<div id="status-promocion" class="status-message"></div>
+</form>
+<hr class="section-divider">
+<h3>📊 Registros de Ruta Promoción y Mantenimiento</h3>
+<div id="promocion-lista" class="morbilidad-lista"><div class="empty-state"><div class="icon">📭</div><p>Seleccione un problema trazador</p></div></div>
+</div>
+<div class="sub-module" id="sub-modulo-sintesis-promocion">
+<h3>📊 Síntesis de Brechas de la Ruta de Promoción y Mantenimiento</h3>
+<div class="info-box"><strong>📌 Instrucciones:</strong> Identifique las brechas críticas. Esta síntesis servirá como insumo para el Protocolo de Londres 2024.</div>
+<div class="selector-persona">
+<h3>👤 Seleccionar Problema Trazador</h3>
+<div class="form-grid">
+<div class="form-group"><label>Región</label><select id="sintesis-selector-region"><option value="todas">Todas las regiones</option></select></div>
+<div class="form-group"><label>Municipio</label><select id="sintesis-selector-municipio"><option value="todos">Todos los municipios</option></select></div>
+<div class="form-group"><label>Participante <span class="required">*</span></label><select id="sintesis-selector-participante" required><option value="">Seleccione participante...</option></select></div>
+<div class="form-group full-width"><label>Problema Trazador <span class="required">*</span></label><select id="sintesis-selector-trazador" required disabled><option value="">Primero seleccione un participante...</option></select></div>
+</div>
+<div id="sintesis-trazador-info" class="persona-info"></div>
+</div>
+<form id="form-sintesis">
+<h3>📋 Registro de Brecha Crítica</h3>
+<div class="form-grid">
+<div class="form-group full-width"><label>Brecha crítica identificada <span class="required">*</span></label><textarea id="sintesis-brecha" required placeholder="Describa la brecha crítica..."></textarea></div>
+<div class="form-group"><label>Momento / curso de vida afectado <span class="required">*</span></label><select id="sintesis-momento" required><option value="">Seleccionar...</option><option value="Primera infancia">Primera infancia</option><option value="Infancia">Infancia</option><option value="Adolescencia">Adolescencia</option><option value="Juventud">Juventud</option><option value="Adultez">Adultez</option><option value="Vejez">Vejez</option><option value="Valoración integral en salud">Valoración integral en salud</option><option value="Detección temprana">Detección temprana</option><option value="Protección específica">Protección específica</option><option value="Educación para la salud">Educación para la salud</option><option value="Gestión del riesgo individual">Gestión del riesgo individual</option><option value="Canalización y seguimiento">Canalización y seguimiento</option></select></div>
+<div class="form-group"><label>Determinante relacionado <span class="required">*</span></label><select id="sintesis-determinante" required><option value="">Seleccionar...</option><option value="Determinante estructural">Determinante estructural</option><option value="Determinante intermedio">Determinante intermedio</option><option value="Determinante proximal">Determinante proximal</option><option value="No identificado">No identificado</option></select></div>
+<div class="form-group"><label>Relación con el problema trazador <span class="required">*</span></label><select id="sintesis-relacion" required><option value="">Seleccionar...</option><option value="Directa">Directa</option><option value="Indirecta">Indirecta</option><option value="Contribuyente">Contribuyente</option><option value="Condicionante">Condicionante</option></select></div>
+<div class="form-group full-width"><label>Oportunidad de mejora prioritaria <span class="required">*</span></label><textarea id="sintesis-oportunidad" required placeholder="Acción prioritaria..."></textarea></div>
+<div class="form-group full-width"><label>Insumo para Protocolo de Londres 2024 <span class="required">*</span></label><textarea id="sintesis-londres" required placeholder="Insumo para el análisis..."></textarea></div>
+</div>
+<div class="form-actions"><button type="submit" class="btn btn-primary">💾 Guardar Brecha Crítica</button><button type="reset" class="btn btn-secondary">🔄 Limpiar</button></div>
+<div id="status-sintesis" class="status-message"></div>
+</form>
+<hr class="section-divider">
+<h3>📊 Brechas Críticas Registradas</h3>
+<div id="sintesis-lista" class="morbilidad-lista"><div class="empty-state"><div class="icon">📭</div><p>Seleccione un problema trazador</p></div></div>
+</div>
+</div>
+
+<!-- MÓDULO PROTOCOLO DE LONDRES 2024 -->
+<div class="module" id="modulo-londres">
+<h2>🔬 Protocolo de Londres 2024 - Análisis de Seguridad del Paciente</h2>
+<div class="info-box london">
+<strong>📌 Descripción:</strong> Esta herramienta permite aplicar el Protocolo de Londres 2024 al problema trazador priorizado en la Matriz de Hanlon. El análisis debe realizarse con <strong>enfoque sistémico, no punitivo y orientado al aprendizaje</strong>.
+</div>
+<div class="sub-tabs">
+<button class="sub-tab active" data-subtab="registro-londres">📝 Análisis de Londres</button>
+<button class="sub-tab" data-subtab="consulta-londres">🔎 Consulta de Análisis</button>
+</div>
+<div class="sub-module active" id="sub-modulo-registro-londres">
+<div class="selector-persona london">
+<h3>👤 Seleccionar Problema Trazador para Análisis</h3>
+<div class="form-grid">
+<div class="form-group"><label>Región</label><select id="londres-selector-region"><option value="todas">Todas las regiones</option></select></div>
+<div class="form-group"><label>Municipio</label><select id="londres-selector-municipio"><option value="todos">Todos los municipios</option></select></div>
+<div class="form-group"><label>Participante <span class="required">*</span></label><select id="londres-selector-participante" required><option value="">Seleccione participante...</option></select></div>
+<div class="form-group full-width"><label>Problema Trazador (Hanlon) <span class="required">*</span></label><select id="londres-selector-trazador" required disabled><option value="">Primero seleccione un participante...</option></select></div>
+</div>
+<div id="londres-trazador-info" class="persona-info"></div>
+</div>
+<form id="form-londres">
+<div class="london-header">
+<h3>📋 Datos Generales del Análisis</h3>
+<p>Información general del análisis con el Protocolo de Londres 2024</p>
+</div>
+<div class="london-section">
+<h4>📅 Información General</h4>
+<div class="form-grid">
+<div class="form-group"><label>Fecha del análisis <span class="required">*</span></label><input type="date" id="londres-fecha" required></div>
+<div class="form-group"><label>Región de salud</label><input type="text" id="londres-region" readonly></div>
+<div class="form-group"><label>Entidad u hospital</label><input type="text" id="londres-entidad" readonly></div>
+<div class="form-group"><label>Servicio hospitalario</label><input type="text" id="londres-servicio" readonly></div>
+<div class="form-group"><label>Problema trazador priorizado</label><input type="text" id="londres-problema" readonly></div>
+<div class="form-group"><label>Puntaje Hanlon</label><input type="text" id="londres-puntaje" readonly></div>
+<div class="form-group"><label>Responsable del análisis <span class="required">*</span></label><input type="text" id="londres-responsable" required placeholder="Nombre del responsable"></div>
+<div class="form-group full-width"><label>Equipo participante <span class="required">*</span></label><textarea id="londres-equipo" required placeholder="Nombre de los participantes del análisis (separados por coma)"></textarea></div>
+</div>
+</div>
+<div class="london-section">
+<h4>1️⃣ Selección del Problema Trazador</h4>
+<div class="form-grid">
+<div class="form-group full-width"><label>Problema trazador seleccionado <span class="required">*</span></label><input type="text" id="londres-problema-seleccionado" readonly></div>
+<div class="form-group full-width"><label>Justificación de la selección <span class="required">*</span></label><textarea id="londres-justificacion" required placeholder="¿Por qué se seleccionó este problema como trazador?"></textarea></div>
+<div class="form-group"><label>Fuente de información <span class="required">*</span></label><select id="londres-fuente-seleccion" required><option value="">Seleccionar...</option><option value="Historia clínica">Historia clínica</option><option value="RIPS">RIPS</option><option value="Reporte de evento adverso">Reporte de evento adverso</option><option value="Entrevista al paciente/familia">Entrevista al paciente/familia</option><option value="Entrevista al personal">Entrevista al personal</option><option value="Observación directa">Observación directa</option><option value="Auditoría clínica">Auditoría clínica</option><option value="Comité de seguridad del paciente">Comité de seguridad del paciente</option><option value="Reporte estadístico">Reporte estadístico</option><option value="Base de datos institucional">Base de datos institucional</option><option value="Otra fuente oficial">Otra fuente oficial</option></select></div>
+<div class="form-group"><label>Servicio o proceso relacionado</label><input type="text" id="londres-servicio-proceso" placeholder="Servicio o proceso"></div>
+<div class="form-group"><label>Tipo de caso trazador</label><select id="londres-tipo-caso"><option value="">Seleccionar...</option><option value="Evento adverso">Evento adverso</option><option value="Casi evento">Casi evento</option><option value="Evento centinela">Evento centinela</option><option value="Condición no deseada">Condición no deseada</option><option value="Otro">Otro</option></select></div>
+</div>
+</div>
+<div class="london-section">
+<h4>2️⃣ Reconstrucción de los Hechos</h4>
+<div class="info-box">Registre la secuencia cronológica de hechos. El análisis debe ser sin juicios ni culpabilización.</div>
+<div id="londres-hechos-container"></div>
+<button type="button" class="btn btn-london" onclick="LondonModule.agregarHecho()">➕ Agregar Hecho</button>
+</div>
+<div class="london-section">
+<h4>3️⃣ Identificación de Factores Contributivos</h4>
+<div class="info-box">Identifique las condiciones que contribuyeron a que ocurriera el problema.</div>
+<div id="londres-factores-container"></div>
+<button type="button" class="btn btn-london" onclick="LondonModule.agregarFactor()">➕ Agregar Factor Contributivo</button>
+</div>
+<div class="london-section">
+<h4>4️⃣ Análisis de Causa Raíz con los 5 Porqués</h4>
+<div class="info-box">Profundice en el factor contributivo priorizado mediante la técnica de los 5 porqués.</div>
+<div id="londres-porques-container"></div>
+<button type="button" class="btn btn-london" onclick="LondonModule.agregarPorques()">➕ Agregar Análisis de 5 Porqués</button>
+</div>
+<div class="london-section">
+<h4>5️⃣ Plan de Intervención y Mejora</h4>
+<div class="info-box">Defina las intervenciones sugeridas para abordar la causa raíz identificada.</div>
+<div id="londres-intervenciones-container"></div>
+<button type="button" class="btn btn-london" onclick="LondonModule.agregarIntervencion()">➕ Agregar Intervención</button>
+</div>
+<div class="form-actions">
+<button type="submit" class="btn btn-london">💾 Guardar Análisis de Londres</button>
+<button type="button" class="btn btn-secondary" onclick="LondonModule.limpiarFormulario()">🔄 Limpiar</button>
+</div>
+<div id="status-londres" class="status-message"></div>
+</form>
+<hr class="section-divider">
+<h3>📊 Análisis de Londres Registrados</h3>
+<div id="londres-lista" class="morbilidad-lista"><div class="empty-state"><div class="icon">📭</div><p>Seleccione un problema trazador</p></div></div>
+</div>
+<div class="sub-module" id="sub-modulo-consulta-londres">
+<h3>🔎 Consulta de Análisis del Protocolo de Londres 2024</h3>
+<div class="filters">
+<div class="form-group"><label>Región</label><select id="filtro-londres-region"><option value="todas">Todas</option></select></div>
+<div class="form-group"><label>Municipio</label><select id="filtro-londres-municipio"><option value="todos">Todos</option></select></div>
+<div class="form-group"><label>Responsable</label><input type="text" id="filtro-londres-responsable" placeholder="Responsable..."></div>
+</div>
+<div class="form-actions" style="margin-bottom:20px;">
+<button class="btn btn-success" id="btn-exportar-londres">📥 JSON</button>
+<button class="btn btn-success" id="btn-exportar-londres-csv">📄 CSV</button>
+</div>
+<div class="table-container">
+<table>
+<thead><tr>
+<th>Fecha</th><th>Región</th><th>Municipio</th><th>Entidad</th><th>Problema Trazador</th><th>Puntaje Hanlon</th><th>Responsable</th><th>Equipo</th><th>Hechos</th><th>Factores</th><th>Causas Raíz</th><th>Intervenciones</th><th>Acciones</th>
+</tr></thead>
+<tbody id="tbody-londres"></tbody>
+</table>
+</div>
+</div>
+</div>
+
+<!-- MÓDULO OFERTA PIC -->
+<div class="module" id="modulo-pic">
+<h2>📦 Oferta PIC e Intersectorial</h2>
+<div class="info-box">
+<strong>📌 Descripción:</strong> Registre la oferta de servicios del Plan de Intervenciones Colectivas (PIC) y acciones intersectoriales relacionadas con el problema trazador priorizado.
+</div>
+<div class="sub-tabs">
+<button class="sub-tab active" data-subtab="pic-servicios">🏥 Servicios PIC</button>
+<button class="sub-tab" data-subtab="pic-intersectorial">🤝 Acciones Intersectoriales</button>
+</div>
+<div class="sub-module active" id="sub-modulo-pic-servicios">
+<h3>🏥 Servicios del Plan de Intervenciones Colectivas (PIC)</h3>
+<div class="selector-persona">
+<h4>👤 Seleccionar Problema Trazador</h4>
+<div class="form-grid">
+<div class="form-group"><label>Región</label><select id="pic-selector-region"><option value="todas">Todas las regiones</option></select></div>
+<div class="form-group"><label>Municipio</label><select id="pic-selector-municipio"><option value="todos">Todos los municipios</option></select></div>
+<div class="form-group"><label>Participante <span class="required">*</span></label><select id="pic-selector-participante" required><option value="">Seleccione participante...</option></select></div>
+<div class="form-group full-width"><label>Problema Trazador <span class="required">*</span></label><select id="pic-selector-trazador" required disabled><option value="">Primero seleccione un participante...</option></select></div>
+</div>
+<div id="pic-trazador-info" class="persona-info"></div>
+</div>
+<form id="form-pic">
+<h4>📋 Registro de Servicio PIC</h4>
+<div class="form-grid">
+<div class="form-group"><label>Tipo de servicio PIC <span class="required">*</span></label><select id="pic-tipo-servicio" required>
+<option value="">Seleccionar...</option>
+<option value="Promoción de la salud">Promoción de la salud</option>
+<option value="Prevención de enfermedades">Prevención de enfermedades</option>
+<option value="Vigilancia en salud pública">Vigilancia en salud pública</option>
+<option value="Gestión del riesgo individual">Gestión del riesgo individual</option>
+<option value="Articulación intersectorial">Articulación intersectorial</option>
+<option value="Comunicación para la salud">Comunicación para la salud</option>
+<option value="Educación para la salud">Educación para la salud</option>
+<option value="Participación social">Participación social</option>
+<option value="Otro">Otro</option>
+</select></div>
+<div class="form-group"><label>Nombre del servicio <span class="required">*</span></label><input type="text" id="pic-nombre-servicio" required placeholder="Ej: Campaña de vacunación"></div>
+<div class="form-group"><label>Población objetivo <span class="required">*</span></label><input type="text" id="pic-poblacion" required placeholder="Ej: Niños menores de 5 años"></div>
+<div class="form-group"><label>Metas planificadas</label><input type="text" id="pic-metas-planificadas" placeholder="Número de personas, cobertura, etc."></div>
+<div class="form-group"><label>Metas alcanzadas</label><input type="text" id="pic-metas-alcanzadas" placeholder="Resultados logrados"></div>
+<div class="form-group"><label>Brecha (calculada)</label><input type="text" id="pic-brecha" readonly></div>
+<div class="form-group"><label>Responsable PIC</label><input type="text" id="pic-responsable" placeholder="Institución o área responsable"></div>
+<div class="form-group full-width"><label>Observaciones</label><textarea id="pic-observaciones" placeholder="Observaciones adicionales..."></textarea></div>
+</div>
+<div class="form-actions">
+<button type="submit" class="btn btn-primary">💾 Guardar Servicio PIC</button>
+<button type="reset" class="btn btn-secondary">🔄 Limpiar</button>
+</div>
+<div id="status-pic" class="status-message"></div>
+</form>
+<hr class="section-divider">
+<h4>📊 Servicios PIC Registrados</h4>
+<div id="pic-lista" class="morbilidad-lista">
+<div class="empty-state"><div class="icon">📭</div><p>Seleccione un problema trazador</p></div>
+</div>
+</div>
+<div class="sub-module" id="sub-modulo-pic-intersectorial">
+<h3>🤝 Acciones Intersectoriales</h3>
+<p>Registro de acciones coordinadas con otros sectores (educación, ambiente, vivienda, etc.).</p>
+<!-- Contenido pendiente -->
+<div class="empty-state"><div class="icon">🏗️</div><p>En construcción</p></div>
+</div>
+</div>
+
+<!-- MÓDULO CONSULTA -->
+<div class="module" id="modulo-consulta">
+<h2>🔎 Consulta de Registros</h2>
+<h3>👥 Participantes</h3>
+<div class="filters">
+<div class="form-group"><label>Región</label><select id="filtro-region"><option value="todas">Todas</option></select></div>
+<div class="form-group"><label>Municipio</label><select id="filtro-municipio"><option value="todos">Todos</option></select></div>
+<div class="form-group"><label>Rol</label><select id="filtro-rol"><option value="todos">Todos</option><option value="Coordinador">Coordinador</option><option value="Secretario">Secretario</option><option value="Relator">Relator</option><option value="Participante">Participante</option><option value="Observador">Observador</option><option value="Otro">Otro</option></select></div>
+<div class="form-group"><label>Nombre</label><input type="text" id="filtro-nombre" placeholder="Nombre..."></div>
+</div>
+<div class="form-actions" style="margin-bottom:20px;"><button class="btn btn-success" id="btn-exportar">📥 JSON</button><button class="btn btn-success" id="btn-exportar-csv">📄 CSV</button></div>
+<div class="table-container">
+<table><thead><tr><th>Región</th><th>Municipio</th><th>Rol</th><th>Nombre</th><th>Doc</th><th>Cargo</th><th>Institución</th><th>Teléfono</th><th>Correo</th><th>Morb</th><th>Hanlon</th><th>DSS</th><th>Ruta MP</th><th>Ruta PM</th><th>Síntesis</th><th>Londres</th><th>Acciones</th></tr></thead><tbody id="tbody-registros"></tbody></table>
+</div>
+<hr class="section-divider">
+<h3>🌱 Ruta Promoción y Mantenimiento</h3>
+<div class="filters">
+<div class="form-group"><label>Momento</label><select id="filtro-promocion-momento"><option value="todos">Todos</option></select></div>
+<div class="form-group"><label>Cumplimiento</label><select id="filtro-promocion-cumplimiento"><option value="todos">Todos</option><option value="Cumple">Cumple</option><option value="Cumple parcial">Cumple parcial</option><option value="No Cumple">No Cumple</option><option value="No Aplica">No Aplica</option></select></div>
+<div class="form-group"><label>Criticidad</label><select id="filtro-promocion-criticidad"><option value="todos">Todos</option><option value="Alto">Alto</option><option value="Medio">Medio</option><option value="Bajo">Bajo</option></select></div>
+<div class="form-group"><label>Buscar brecha</label><input type="text" id="filtro-promocion-brecha" placeholder="Brecha..."></div>
+</div>
+<div class="form-actions" style="margin-bottom:20px;"><button class="btn btn-success" id="btn-exportar-promocion">📥 JSON</button><button class="btn btn-success" id="btn-exportar-promocion-csv">📄 CSV</button></div>
+<div class="table-container">
+<table><thead><tr><th>Participante</th><th>Región</th><th>Municipio</th><th>Problema Trazador</th><th>Momento</th><th>Atención Clave</th><th>Actividad</th><th>Cumplimiento</th><th>Criticidad</th><th>Barrera</th><th>Oportunidad</th><th>Acciones</th></tr></thead><tbody id="tbody-promocion"></tbody></table>
+</div>
+<hr class="section-divider">
+<h3>📊 Síntesis de Brechas</h3>
+<div class="filters">
+<div class="form-group"><label>Momento</label><select id="filtro-sintesis-momento"><option value="todos">Todos</option></select></div>
+<div class="form-group"><label>Determinante</label><select id="filtro-sintesis-determinante"><option value="todos">Todos</option></select></div>
+</div>
+<div class="form-actions" style="margin-bottom:20px;"><button class="btn btn-success" id="btn-exportar-sintesis">📥 JSON</button><button class="btn btn-success" id="btn-exportar-sintesis-csv">📄 CSV</button></div>
+<div class="table-container">
+<table><thead><tr><th>Participante</th><th>Región</th><th>Municipio</th><th>Problema Trazador</th><th>Brecha Crítica</th><th>Momento</th><th>Determinante</th><th>Relación</th><th>Oportunidad</th><th>Insumo Londres</th><th>Acciones</th></tr></thead><tbody id="tbody-sintesis"></tbody></table>
+</div>
+</div>
+
+<!-- MÓDULO ESTADÍSTICAS -->
+<div class="module" id="modulo-estadisticas">
+<h2>📈 Estadísticas</h2>
+<h3>👥 Participantes</h3>
+<div class="stats-grid">
+<div class="stat-card"><h3 id="stat-total">0</h3><p>Total Participantes</p></div>
+<div class="stat-card"><h3 id="stat-regiones">0</h3><p>Regiones</p></div>
+<div class="stat-card"><h3 id="stat-municipios">0</h3><p>Municipios</p></div>
+<div class="stat-card"><h3 id="stat-instituciones">0</h3><p>Instituciones</p></div>
+</div>
+<div class="region-stats" id="stats-regiones"></div>
+<hr class="section-divider">
+<h3>🏥 Morbilidad</h3>
+<div class="stats-grid">
+<div class="stat-card green"><h3 id="stat-total-morbilidad">0</h3><p>Total Morbilidad</p></div>
+<div class="stat-card green"><h3 id="stat-servicios">0</h3><p>Servicios</p></div>
+<div class="stat-card green"><h3 id="stat-causas">0</h3><p>Causas</p></div>
+<div class="stat-card green"><h3 id="stat-total-casos">0</h3><p>Total Casos</p></div>
+</div>
+<hr class="section-divider">
+<h3>📊 Hanlon</h3>
+<div class="stats-grid">
+<div class="stat-card orange"><h3 id="stat-total-hanlon">0</h3><p>Total Hanlon</p></div>
+<div class="stat-card orange"><h3 id="stat-trazadores">0</h3><p>Trazadores</p></div>
+<div class="stat-card red"><h3 id="stat-puntaje-promedio">0</h3><p>Puntaje Promedio</p></div>
+<div class="stat-card"><h3 id="stat-puntaje-maximo">0</h3><p>Puntaje Máximo</p></div>
+</div>
+<hr class="section-divider">
+<h3>🔍 DSS</h3>
+<div class="stats-grid">
+<div class="stat-card teal"><h3 id="stat-total-dss">0</h3><p>Total DSS</p></div>
+<div class="stat-card teal"><h3 id="stat-dss-estructurales">0</h3><p>Estructurales</p></div>
+<div class="stat-card teal"><h3 id="stat-dss-intermedios">0</h3><p>Intermedios</p></div>
+<div class="stat-card teal"><h3 id="stat-dss-proximales">0</h3><p>Proximales</p></div>
+</div>
+<hr class="section-divider">
+<h3>🤰 Ruta Materno Perinatal</h3>
+<div class="stats-grid">
+<div class="stat-card purple"><h3 id="stat-total-ruta">0</h3><p>Total Ruta MP</p></div>
+<div class="stat-card green"><h3 id="stat-ruta-cumple">0</h3><p>Cumple</p></div>
+<div class="stat-card orange"><h3 id="stat-ruta-parcial">0</h3><p>Parcial</p></div>
+<div class="stat-card red"><h3 id="stat-ruta-no-cumple">0</h3><p>No Cumple</p></div>
+</div>
+<hr class="section-divider">
+<h3>🌱 Ruta Promoción y Mantenimiento</h3>
+<div class="stats-grid">
+<div class="stat-card indigo"><h3 id="stat-total-promocion">0</h3><p>Total Registros</p></div>
+<div class="stat-card green"><h3 id="stat-promocion-cumple">0</h3><p>Cumple</p></div>
+<div class="stat-card orange"><h3 id="stat-promocion-parcial">0</h3><p>Cumple Parcial</p></div>
+<div class="stat-card red"><h3 id="stat-promocion-no-cumple">0</h3><p>No Cumple</p></div>
+</div>
+<hr class="section-divider">
+<h3>🔬 Protocolo de Londres 2024</h3>
+<div class="stats-grid">
+<div class="stat-card london"><h3 id="stat-total-londres">0</h3><p>Total Análisis</p></div>
+<div class="stat-card london"><h3 id="stat-londres-hechos">0</h3><p>Hechos Registrados</p></div>
+<div class="stat-card london"><h3 id="stat-londres-factores">0</h3><p>Factores Contributivos</p></div>
+<div class="stat-card london"><h3 id="stat-londres-causas">0</h3><p>Causas Raíz</p></div>
+</div>
+<div class="region-stats" id="stats-londres-categorias"></div>
+</div>
+</div>
+
+<!-- MÓDULO DASHBOARDS -->
+<div class="module" id="modulo-dashboards">
+<h2>📊 Dashboards</h2>
+<div class="info-box">
+<strong>📌 Descripción:</strong> Visualización avanzada de indicadores y métricas clave del sistema.
+</div>
+<div class="sub-tabs">
+<button class="sub-tab active" data-subtab="dashboard-general">📈 Dashboard General</button>
+<button class="sub-tab" data-subtab="dashboard-rutas">🛤️ Dashboard Rutas</button>
+<button class="sub-tab" data-subtab="dashboard-londres">🔬 Dashboard Protocolo Londres</button>
+</div>
+<div class="sub-module active" id="sub-modulo-dashboard-general">
+<h3>📈 Dashboard General - Indicadores Consolidados</h3>
+<div class="stats-grid">
+<div class="stat-card"><h3 id="dashboard-total-participantes">0</h3><p>Total Participantes</p></div>
+<div class="stat-card green"><h3 id="dashboard-total-morbilidad">0</h3><p>Total Morbilidad</p></div>
+<div class="stat-card orange"><h3 id="dashboard-total-hanlon">0</h3><p>Total Hanlon</p></div>
+<div class="stat-card teal"><h3 id="dashboard-total-dss">0</h3><p>Total DSS</p></div>
+</div>
+<hr class="section-divider">
+<h4>📊 Distribución por Región</h4>
+<div id="dashboard-chart-regiones" style="background:#f8f9fa;padding:20px;border-radius:8px;min-height:200px;">
+<p>Gráfico de barras (pendiente)</p>
+</div>
+<hr class="section-divider">
+<h4>📈 Evolución Temporal</h4>
+<div id="dashboard-chart-temporal" style="background:#f8f9fa;padding:20px;border-radius:8px;min-height:200px;">
+<p>Gráfico de línea (pendiente)</p>
+</div>
+</div>
+<div class="sub-module" id="sub-modulo-dashboard-rutas">
+<h3>🛤️ Dashboard Rutas - Cumplimiento y Brechas</h3>
+<div class="stats-grid">
+<div class="stat-card purple"><h3 id="dashboard-ruta-mp-total">0</h3><p>Ruta MP Total</p></div>
+<div class="stat-card green"><h3 id="dashboard-ruta-mp-cumple">0</h3><p>Cumple</p></div>
+<div class="stat-card orange"><h3 id="dashboard-ruta-mp-parcial">0</h3><p>Parcial</p></div>
+<div class="stat-card red"><h3 id="dashboard-ruta-mp-no-cumple">0</h3><p>No Cumple</p></div>
+</div>
+<hr class="section-divider">
+<h4>🌱 Ruta Promoción y Mantenimiento</h4>
+<div class="stats-grid">
+<div class="stat-card indigo"><h3 id="dashboard-promocion-total">0</h3><p>Total Registros</p></div>
+<div class="stat-card green"><h3 id="dashboard-promocion-cumple">0</h3><p>Cumple</p></div>
+<div class="stat-card orange"><h3 id="dashboard-promocion-parcial">0</h3><p>Cumple Parcial</p></div>
+<div class="stat-card red"><h3 id="dashboard-promocion-no-cumple">0</h3><p>No Cumple</p></div>
+</div>
+<hr class="section-divider">
+<h4>📊 Top 5 Brechas Críticas</h4>
+<div id="dashboard-top-brechas" style="background:#f8f9fa;padding:20px;border-radius:8px;min-height:200px;">
+<p>Tabla de brechas (pendiente)</p>
+</div>
+</div>
+<div class="sub-module" id="sub-modulo-dashboard-londres">
+<h3>🔬 Dashboard Protocolo de Londres - Análisis de Seguridad</h3>
+<div class="stats-grid">
+<div class="stat-card london"><h3 id="dashboard-londres-total">0</h3><p>Total Análisis</p></div>
+<div class="stat-card london"><h3 id="dashboard-londres-hechos">0</h3><p>Hechos Registrados</p></div>
+<div class="stat-card london"><h3 id="dashboard-londres-factores">0</h3><p>Factores Contributivos</p></div>
+<div class="stat-card london"><h3 id="dashboard-londres-causas">0</h3><p>Causas Raíz</p></div>
+</div>
+<hr class="section-divider">
+<h4>📊 Distribución de Factores Contributivos</h4>
+<div id="dashboard-chart-factores" style="background:#f8f9fa;padding:20px;border-radius:8px;min-height:200px;">
+<p>Gráfico de torta (pendiente)</p>
+</div>
+<hr class="section-divider">
+<h4>🎯 Intervenciones Sugeridas</h4>
+<div id="dashboard-intervenciones" style="background:#f8f9fa;padding:20px;border-radius:8px;min-height:200px;">
+<p>Lista de intervenciones (pendiente)</p>
+</div>
+</div>
+</div>
+
+<script>
+// ===== DATOS DE REGIONES Y MUNICIPIOS =====
+const DATOS_REGIONES = {
+"Bajo Magdalena": ["Caparrapí", "Chaguaní", "Guaduas", "Puerto Salgar"],
+"Centro": ["Anapoima", "Anolaima", "Cachipay", "El Colegio", "La Mesa", "Quipile", "San Antonio del Tequendama", "Tena"],
+"Centro Oriente Almeidas": ["Chocontá", "Machetá", "Manta", "Suesca", "Tibirita", "Villapinzón"],
+"Centro Oriente Guavio": ["Gachalá", "Gachetá", "Gama", "Guasca", "Guatavita", "Junín", "La Calera", "Sopó", "Tocancipá", "Ubalá A"],
+"Medina": ["Medina", "Paratebueno", "Ubalá B"],
+"Noroccidente": ["La Peña", "La Vega", "Nimaima", "Nocaima", "Quebradanegra", "San Francisco", "Sasaima", "Útica", "Vergara", "Villeta"],
+"Nororiente": ["Carmen de Carupa", "Cucunubá", "Fúquene", "Guachetá", "Lenguazaque", "Simijaca", "Susa", "Sutatausa", "Tausa", "Villa de San Diego de Ubaté"],
+"Norte": ["El Peñón", "La Palma", "Pacho", "Paime", "Supatá", "Topaipí", "Villagómez", "Yacopí"],
+"Sabana Centro": ["Cajicá", "Chía", "Cogua", "Cota", "Gachancipá", "Nemocón", "San Cayetano", "Sesquilé", "Tabio", "Tenjo", "Zipaquirá"],
+"Sabana Centro Occidente": ["Albán", "Beltrán", "Bituima", "Bojacá", "El Rosal", "Facatativá", "Funza", "Guayabal de Síquima", "Madrid", "Mosquera", "Pulí", "San Juan de Rioseco", "Subachoque", "Vianí", "Zipacón"],
+"Soacha": ["Soacha", "Sibaté"],
+"Sur": ["Arbeláez", "Cabrera", "Fusagasugá", "Pandi", "Pasca", "San Bernardo", "Silvania", "Tibacuy", "Venecia"],
+"Suroccidente": ["Agua de Dios", "Girardot", "Guataquí", "Jerusalén", "Nariño", "Nilo", "Ricaurte", "Tocaima"],
+"Suroriente": ["Cáqueza", "Chipaque", "Choachí", "Fómeque", "Fosca", "Guayabetal", "Gutiérrez", "Quetame", "Ubaque", "Une"]
+};
+
+const DATOS_RUTA = {
+"Planificación familiar y anticoncepción": ["Valorar intención reproductiva", "Informar opciones y signos de alarma", "Garantizar acceso efectivo al método", "Registrar consentimiento y seguimiento"],
+"Atención preconcepcional": ["Valorar antecedentes y comorbilidades", "Solicitar/parar exámenes según riesgo", "Orientar suplementación y hábitos saludables", "Definir remisión si aplica"],
+"Captación temprana de la gestante": ["Confirmar embarazo", "Ingresar antes de semana 12", "Registrar gestante en programa", "Verificar aseguramiento y contacto"],
+"Control prenatal": ["Realizar controles según edad gestacional", "Valorar madre y feto", "Actualizar riesgo y plan de manejo", "Educar y registrar hallazgos"],
+"Clasificación y seguimiento del riesgo obstétrico": ["Aplicar clasificación de riesgo", "Documentar riesgo y plan", "Activar ruta de referencia", "Hacer seguimiento a citas y resultados"],
+"Educación en signos de alarma": ["Explicar signos de alarma maternos y neonatales", "Entregar orientación escrita o verbal", "Verificar comprensión familiar", "Definir punto de atención"],
+"Salud mental y tamizaje de violencias": ["Aplicar tamizaje psicosocial", "Indagar violencia basada en género", "Registrar hallazgos con confidencialidad", "Remitir a apoyo psicosocial/protección"],
+"Vacunación y suplementación": ["Verificar esquema de vacunación", "Aplicar vacunas indicadas", "Entregar micronutrientes según lineamiento", "Registrar adherencia y eventos"],
+"Ayudas diagnósticas, ecografías y laboratorios": ["Solicitar exámenes según trimestre", "Gestionar ecografías indicadas", "Revisar resultados oportunamente", "Actuar ante alteraciones"],
+"Remisión y referencia oportuna": ["Identificar criterio de remisión", "Gestionar traslado/cita", "Documentar referencia", "Confirmar atención y retorno de información"],
+"Atención de urgencias obstétricas": ["Valoración integral primera infancia", "Crecimiento y desarrollo", "Vacunación", "Salud bucal"],
+"Atención del parto": ["Valoración integral infancia", "Salud visual y auditiva", "Salud bucal", "Nutrición"],
+"Atención del recién nacido": ["Valoración integral adolescencia", "Salud sexual y reproductiva", "Salud mental", "Prevención de violencias"],
+"Lactancia materna": ["Valoración integral juventud", "Planificación familiar", "Salud mental", "Prevención de consumo SPA"],
+"Seguimiento posparto y control del puerperio": ["Valoración integral adultez", "Riesgo cardiovascular y metabólico", "Tamizaje de cáncer", "Salud bucal"],
+"Consejería en anticoncepción posparto": ["Valoración integral vejez", "Funcionalidad y dependencia", "Riesgo de caídas", "Salud mental y cognición"],
+"Continuidad del cuidado": ["Anamnesis y examen físico", "Clasificación de riesgo", "Plan integral de cuidado"]
+};
+
+const DATOS_PROMOCION = {
+"Primera infancia": {"Valoración integral primera infancia": ["Evaluar riesgos físicos, emocionales y sociales", "Brindar consejería en SSR", "Tamizar salud mental y consumo SPA", "Canalizar ante violencia o riesgo"], "Crecimiento y desarrollo": ["Valorar crecimiento, desarrollo y entorno familiar", "Verificar esquema PAI", "Tamizar alteraciones nutricionales y del desarrollo", "Educar a cuidadores"], "Vacunación": ["Valorar crecimiento, desarrollo y entorno familiar", "Verificar esquema PAI", "Tamizar alteraciones nutricionales y del desarrollo", "Educar a cuidadores"], "Salud bucal": ["Evaluar desarrollo y aprendizaje", "Tamizar alteraciones visuales/auditivas", "Aplicar acciones preventivas en salud bucal", "Educar en hábitos saludables"]},
+"Infancia": {"Valoración integral infancia": ["Evaluar desarrollo y aprendizaje", "Tamizar alteraciones visuales/auditivas", "Aplicar acciones preventivas en salud bucal", "Educar en hábitos saludables"], "Salud visual y auditiva": ["Evaluar desarrollo y aprendizaje", "Tamizar alteraciones visuales/auditivas", "Aplicar acciones preventivas en salud bucal", "Educar en hábitos saludables"], "Salud bucal": ["Evaluar desarrollo y aprendizaje", "Tamizar alteraciones visuales/auditivas", "Aplicar acciones preventivas en salud bucal", "Educar en hábitos saludables"], "Nutrición": ["Evaluar riesgos físicos, emocionales y sociales", "Brindar consejería en SSR", "Tamizar salud mental y consumo SPA", "Canalizar ante violencia o riesgo"]},
+"Adolescencia": {"Valoración integral adolescencia": ["Evaluar riesgos físicos, emocionales y sociales", "Brindar consejería en SSR", "Tamizar salud mental y consumo SPA", "Canalizar ante violencia o riesgo"], "Salud sexual y reproductiva": ["Evaluar riesgos físicos, emocionales y sociales", "Brindar consejería en SSR", "Tamizar salud mental y consumo SPA", "Canalizar ante violencia o riesgo"], "Salud mental": ["Evaluar riesgos físicos, emocionales y sociales", "Brindar consejería en SSR", "Tamizar salud mental y consumo SPA", "Canalizar ante violencia o riesgo"], "Prevención de violencias": ["Evaluar riesgos físicos, emocionales y sociales", "Brindar consejería en SSR", "Tamizar salud mental y consumo SPA", "Canalizar ante violencia o riesgo"]},
+"Juventud": {"Valoración integral juventud": ["Identificar riesgos y factores protectores", "Ofertar anticoncepción y consejería", "Tamizar depresión, ansiedad y consumo", "Promover actividad física y alimentación saludable"], "Planificación familiar": ["Identificar riesgos y factores protectores", "Ofertar anticoncepción y consejería", "Tamizar depresión, ansiedad y consumo", "Promover actividad física y alimentación saludable"], "Salud mental": ["Identificar riesgos y factores protectores", "Ofertar anticoncepción y consejería", "Tamizar depresión, ansiedad y consumo", "Promover actividad física y alimentación saludable"], "Prevención de consumo SPA": ["Identificar riesgos y factores protectores", "Ofertar anticoncepción y consejería", "Tamizar depresión, ansiedad y consumo", "Promover actividad física y alimentación saludable"]},
+"Adultez": {"Valoración integral adultez": ["Medir presión, IMC y riesgo metabólico", "Solicitar/valorar pruebas según riesgo", "Realizar tamizajes de cáncer según edad y sexo", "Educar en autocuidado"], "Riesgo cardiovascular y metabólico": ["Medir presión, IMC y riesgo metabólico", "Solicitar/valorar pruebas según riesgo", "Realizar tamizajes de cáncer según edad y sexo", "Educar en autocuidado"], "Tamizaje de cáncer": ["Medir presión, IMC y riesgo metabólico", "Solicitar/valorar pruebas según riesgo", "Realizar tamizajes de cáncer según edad y sexo", "Educar en autocuidado"], "Salud bucal": ["Medir presión, IMC y riesgo metabólico", "Solicitar/valorar pruebas según riesgo", "Realizar tamizajes de cáncer según edad y sexo", "Educar en autocuidado"]},
+"Vejez": {"Valoración integral vejez": ["Valorar capacidad funcional y fragilidad", "Tamizar riesgo de caídas", "Evaluar cognición y estado emocional", "Articular redes de apoyo y cuidado"], "Funcionalidad y dependencia": ["Valorar capacidad funcional y fragilidad", "Tamizar riesgo de caídas", "Evaluar cognición y estado emocional", "Articular redes de apoyo y cuidado"], "Riesgo de caídas": ["Valorar capacidad funcional y fragilidad", "Tamizar riesgo de caídas", "Evaluar cognición y estado emocional", "Articular redes de apoyo y cuidado"], "Salud mental y cognición": ["Valorar capacidad funcional y fragilidad", "Tamizar riesgo de caídas", "Evaluar cognición y estado emocional", "Articular redes de apoyo y cuidado"]},
+"Valoración integral en salud": {"Anamnesis y examen físico": ["Recolectar antecedentes y condiciones de vida", "Clasificar riesgo individual y familiar", "Definir plan de cuidado y seguimiento", "Registrar resultados"], "Clasificación de riesgo": ["Recolectar antecedentes y condiciones de vida", "Clasificar riesgo individual y familiar", "Definir plan de cuidado y seguimiento", "Registrar resultados"], "Plan integral de cuidado": ["Recolectar antecedentes y condiciones de vida", "Clasificar riesgo individual y familiar", "Definir plan de cuidado y seguimiento", "Registrar resultados"]},
+"Detección temprana": {"Tamizajes por curso de vida": ["Recolectar antecedentes y condiciones de vida", "Clasificar riesgo individual y familiar", "Definir plan de cuidado y seguimiento", "Registrar resultados"], "Detección de alteraciones": ["Recolectar antecedentes y condiciones de vida", "Clasificar riesgo individual y familiar", "Definir plan de cuidado y seguimiento", "Registrar resultados"], "Canalización diagnóstica": ["Recolectar antecedentes y condiciones de vida", "Clasificar riesgo individual y familiar", "Definir plan de cuidado y seguimiento", "Registrar resultados"]},
+"Protección específica": {"Vacunación": ["Aplicar tamizajes según edad/sexo/riesgo", "Registrar resultado y oportunidad", "Canalizar hallazgos positivos", "Confirmar acceso a diagnóstico"], "Salud bucal preventiva": ["Aplicar tamizajes según edad/sexo/riesgo", "Registrar resultado y oportunidad", "Canalizar hallazgos positivos", "Confirmar acceso a diagnóstico"], "Quimioprofilaxis o suplementación": ["Aplicar tamizajes según edad/sexo/riesgo", "Registrar resultado y oportunidad", "Canalizar hallazgos positivos", "Confirmar acceso a diagnóstico"]},
+"Educación para la salud": {"Educación individual": ["Educar en hábitos saludables", "Fortalecer autocuidado y adherencia", "Orientar signos de alarma", "Promover derechos y participación"], "Educación familiar": ["Educar en hábitos saludables", "Fortalecer autocuidado y adherencia", "Orientar signos de alarma", "Promover derechos y participación"], "Educación grupal o comunitaria": ["Educar en hábitos saludables", "Fortalecer autocuidado y adherencia", "Orientar signos de alarma", "Promover derechos y participación"]},
+"Gestión del riesgo individual": {"Identificación de riesgo individual": ["Identificar riesgo priorizado", "Definir intervención o remisión", "Monitorear adherencia y resultados", "Escalar si persiste brecha"], "Intervención de riesgo": ["Identificar riesgo priorizado", "Definir intervención o remisión", "Monitorear adherencia y resultados", "Escalar si persiste brecha"], "Seguimiento del riesgo": ["Identificar riesgo priorizado", "Definir intervención o remisión", "Monitorear adherencia y resultados", "Escalar si persiste brecha"]},
+"Canalización y seguimiento": {"Canalización a servicios": ["Orientar ruta de atención requerida", "Gestionar cita o remisión", "Verificar atención efectiva", "Cerrar brechas de continuidad"], "Referencia y contrarreferencia": ["Orientar ruta de atención requerida", "Gestionar cita o remisión", "Verificar atención efectiva", "Cerrar brechas de continuidad"], "Seguimiento de continuidad": ["Orientar ruta de atención requerida", "Gestionar cita o remisión", "Verificar atención efectiva", "Cerrar brechas de continuidad"]}
+};
+
+const MOMENTOS_PROCESO = ["Ingreso / admisión", "Triage / clasificación", "Valoración inicial", "Diagnóstico", "Formulación / prescripción", "Dispensación / preparación", "Procedimiento / intervención", "Seguimiento clínico", "Referencia / contrarreferencia", "Egreso / alta", "Continuidad del cuidado"];
+const BARRERAS_EXISTENTES = ["Guía o protocolo clínico", "Lista de chequeo", "Doble verificación", "Identificación del paciente", "Alerta del sistema de información", "Supervisión clínica", "Capacitación previa", "Comunicación estructurada", "Consentimiento informado", "Mantenimiento / calibración", "Disponibilidad de insumos", "Otra barrera"];
+const FUENTES_INFO_HECHOS = ["Historia clínica", "RIPS", "Reporte de evento adverso", "Entrevista al paciente/familia", "Entrevista al personal", "Observación directa", "Auditoría clínica", "Comité de seguridad del paciente", "Reporte estadístico", "Base de datos institucional", "Otra fuente oficial"];
+const CATEGORIAS_FACTORES = ["Factores relacionados con el paciente", "Factores relacionados con la tarea o actividad", "Factores relacionados con el individuo", "Factores relacionados con el equipo de trabajo", "Factores relacionados con el ambiente laboral", "Factores relacionados con la organización", "Factores relacionados con el contexto institucional", "Factores externos del sistema"];
+const TIPOS_INTERVENCION = ["Proceso", "Capacitación", "Recurso", "Comunicación", "Tecnología", "Seguimiento", "Otra"];
+const PRIORIDADES_INTERVENCION = ["Alta", "Media", "Baja"];
+
+// ===== MÓDULO DE ALMACENAMIENTO =====
+const StorageModule = {
+KEY_PARTICIPANTES: 'mesa_tecnica_participantes',
+KEY_MORBILIDAD: 'mesa_tecnica_morbilidad',
+KEY_HANLON: 'mesa_tecnica_hanlon',
+KEY_DSS: 'mesa_tecnica_dss',
+KEY_RUTA: 'mesa_tecnica_ruta',
+KEY_PROMOCION: 'mesa_tecnica_promocion',
+KEY_SINTESIS: 'mesa_tecnica_sintesis',
+KEY_LONDRES: 'mesa_tecnica_londres',
+obtenerParticipantes() { const d = localStorage.getItem(this.KEY_PARTICIPANTES); return d ? JSON.parse(d) : []; },
+guardarParticipantes(d) { localStorage.setItem(this.KEY_PARTICIPANTES, JSON.stringify(d)); },
+agregarParticipante(p) { const d = this.obtenerParticipantes(); p.id = Date.now(); p.fechaRegistro = new Date().toISOString(); d.push(p); this.guardarParticipantes(d); return p; },
+eliminarParticipante(id) {
+this.guardarParticipantes(this.obtenerParticipantes().filter(i => i.id !== id));
+this.guardarMorbilidades(this.obtenerMorbilidades().filter(m => m.participanteId !== id));
+this.guardarHanlon(this.obtenerHanlon().filter(h => h.participanteId !== id));
+this.guardarDSS(this.obtenerDSS().filter(d => d.participanteId !== id));
+this.guardarRuta(this.obtenerRuta().filter(r => r.participanteId !== id));
+this.guardarPromocion(this.obtenerPromocion().filter(p => p.participanteId !== id));
+this.guardarSintesis(this.obtenerSintesis().filter(s => s.participanteId !== id));
+this.guardarLondres(this.obtenerLondres().filter(l => l.participanteId !== id));
+},
+obtenerParticipante(id) { return this.obtenerParticipantes().find(i => i.id === id); },
+obtenerMorbilidades() { const d = localStorage.getItem(this.KEY_MORBILIDAD); return d ? JSON.parse(d) : []; },
+guardarMorbilidades(d) { localStorage.setItem(this.KEY_MORBILIDAD, JSON.stringify(d)); },
+agregarMorbilidad(m) { const d = this.obtenerMorbilidades(); m.id = Date.now(); m.fechaRegistro = new Date().toISOString(); d.push(m); this.guardarMorbilidades(d); return m; },
+eliminarMorbilidad(id) { this.guardarMorbilidades(this.obtenerMorbilidades().filter(i => i.id !== id)); this.guardarHanlon(this.obtenerHanlon().filter(h => h.morbilidadId !== id)); },
+obtenerMorbilidad(id) { return this.obtenerMorbilidades().find(i => i.id === id); },
+obtenerMorbilidadesPorParticipante(pid) { return this.obtenerMorbilidades().filter(m => m.participanteId === pid); },
+obtenerHanlon() { const d = localStorage.getItem(this.KEY_HANLON); return d ? JSON.parse(d) : []; },
+guardarHanlon(d) { localStorage.setItem(this.KEY_HANLON, JSON.stringify(d)); },
+agregarHanlon(h) { const d = this.obtenerHanlon(); h.id = Date.now(); h.fechaRegistro = new Date().toISOString(); d.push(h); this.guardarHanlon(d); return h; },
+eliminarHanlon(id) {
+this.guardarHanlon(this.obtenerHanlon().filter(i => i.id !== id));
+this.guardarDSS(this.obtenerDSS().filter(d => d.hanlonId !== id));
+this.guardarRuta(this.obtenerRuta().filter(r => r.hanlonId !== id));
+this.guardarPromocion(this.obtenerPromocion().filter(p => p.hanlonId !== id));
+this.guardarSintesis(this.obtenerSintesis().filter(s => s.hanlonId !== id));
+this.guardarLondres(this.obtenerLondres().filter(l => l.hanlonId !== id));
+},
+obtenerHanlonPorParticipante(pid) { return this.obtenerHanlon().filter(h => h.participanteId === pid); },
+obtenerDSS() { const d = localStorage.getItem(this.KEY_DSS); return d ? JSON.parse(d) : []; },
+guardarDSS(d) { localStorage.setItem(this.KEY_DSS, JSON.stringify(d)); },
+agregarDSS(dss) { const d = this.obtenerDSS(); dss.id = Date.now(); dss.fechaRegistro = new Date().toISOString(); d.push(dss); this.guardarDSS(d); return dss; },
+eliminarDSS(id) { this.guardarDSS(this.obtenerDSS().filter(i => i.id !== id)); },
+obtenerDSSPorHanlon(hid) { return this.obtenerDSS().filter(d => d.hanlonId === hid); },
+obtenerDSSPorParticipante(pid) { return this.obtenerDSS().filter(d => d.participanteId === pid); },
+obtenerRuta() { const d = localStorage.getItem(this.KEY_RUTA); return d ? JSON.parse(d) : []; },
+guardarRuta(d) { localStorage.setItem(this.KEY_RUTA, JSON.stringify(d)); },
+agregarRuta(r) { const d = this.obtenerRuta(); r.id = Date.now(); r.fechaRegistro = new Date().toISOString(); d.push(r); this.guardarRuta(d); return r; },
+eliminarRuta(id) { this.guardarRuta(this.obtenerRuta().filter(i => i.id !== id)); },
+obtenerRutaPorHanlon(hid) { return this.obtenerRuta().filter(r => r.hanlonId === hid); },
+obtenerRutaPorParticipante(pid) { return this.obtenerRuta().filter(r => r.participanteId === pid); },
+obtenerPromocion() { const d = localStorage.getItem(this.KEY_PROMOCION); return d ? JSON.parse(d) : []; },
+guardarPromocion(d) { localStorage.setItem(this.KEY_PROMOCION, JSON.stringify(d)); },
+agregarPromocion(p) { const d = this.obtenerPromocion(); p.id = Date.now(); p.fechaRegistro = new Date().toISOString(); d.push(p); this.guardarPromocion(d); return p; },
+eliminarPromocion(id) { this.guardarPromocion(this.obtenerPromocion().filter(i => i.id !== id)); },
+obtenerPromocionPorHanlon(hid) { return this.obtenerPromocion().filter(p => p.hanlonId === hid); },
+obtenerPromocionPorParticipante(pid) { return this.obtenerPromocion().filter(p => p.participanteId === pid); },
+obtenerSintesis() { const d = localStorage.getItem(this.KEY_SINTESIS); return d ? JSON.parse(d) : []; },
+guardarSintesis(d) { localStorage.setItem(this.KEY_SINTESIS, JSON.stringify(d)); },
+agregarSintesis(s) { const d = this.obtenerSintesis(); s.id = Date.now(); s.fechaRegistro = new Date().toISOString(); d.push(s); this.guardarSintesis(d); return s; },
+eliminarSintesis(id) { this.guardarSintesis(this.obtenerSintesis().filter(i => i.id !== id)); },
+obtenerSintesisPorHanlon(hid) { return this.obtenerSintesis().filter(s => s.hanlonId === hid); },
+obtenerSintesisPorParticipante(pid) { return this.obtenerSintesis().filter(s => s.participanteId === pid); },
+obtenerLondres() { const d = localStorage.getItem(this.KEY_LONDRES); return d ? JSON.parse(d) : []; },
+guardarLondres(d) { localStorage.setItem(this.KEY_LONDRES, JSON.stringify(d)); },
+agregarLondres(l) { const d = this.obtenerLondres(); l.id = Date.now(); l.fechaRegistro = new Date().toISOString(); d.push(l); this.guardarLondres(d); return l; },
+eliminarLondres(id) { this.guardarLondres(this.obtenerLondres().filter(i => i.id !== id)); },
+obtenerLondresPorHanlon(hid) { return this.obtenerLondres().filter(l => l.hanlonId === hid); },
+obtenerLondresPorParticipante(pid) { return this.obtenerLondres().filter(l => l.participanteId === pid); },
+recalcularOrdenPrioridad() {
+const hanlon = this.obtenerHanlon();
+const ordenados = [...hanlon].sort((a, b) => b.puntajeFinal - a.puntajeFinal);
+ordenados.forEach((item, idx) => { const reg = hanlon.find(h => h.id === item.id); if (reg) reg.ordenPrioridad = idx + 1; });
+this.guardarHanlon(hanlon);
+},
+obtenerEstadisticasParticipantes() {
+const d = this.obtenerParticipantes();
+const s = { total: d.length, regiones: new Set(), municipios: new Set(), instituciones: new Set(), porRegion: {}, porRol: {} };
+d.forEach(i => { s.regiones.add(i.region); s.municipios.add(i.municipio); s.instituciones.add(i.institucion); s.porRegion[i.region] = (s.porRegion[i.region] || 0) + 1; s.porRol[i.rolMesa] = (s.porRol[i.rolMesa] || 0) + 1; });
+return s;
+},
+obtenerEstadisticasMorbilidad() {
+const d = this.obtenerMorbilidades();
+const s = { total: d.length, servicios: new Set(), causas: new Set(), totalCasos: 0, porServicio: {}, porCausa: {} };
+d.forEach(i => { s.servicios.add(i.servicioHospitalario); s.causas.add(i.causaMorbilidad); s.totalCasos += parseInt(i.frecuenciaCasos) || 0; s.porServicio[i.servicioHospitalario] = (s.porServicio[i.servicioHospitalario] || 0) + 1; s.porCausa[i.causaMorbilidad] = (s.porCausa[i.causaMorbilidad] || 0) + 1; });
+return s;
+},
+obtenerEstadisticasHanlon() {
+const d = this.obtenerHanlon();
+const s = { total: d.length, trazadores: 0, puntajePromedio: 0, puntajeMaximo: 0 };
+if (d.length === 0) return s;
+let suma = 0;
+d.forEach(i => { suma += i.puntajeFinal; if (i.trazador === 'Sí') s.trazadores++; });
+s.puntajePromedio = (suma / d.length).toFixed(1);
+s.puntajeMaximo = Math.max(...d.map(x => x.puntajeFinal));
+return s;
+},
+obtenerEstadisticasDSS() {
+const d = this.obtenerDSS();
+const s = { total: d.length, estructurales: 0, intermedios: 0, proximales: 0 };
+d.forEach(i => { if (i.clasificacion === 'Estructural') s.estructurales++; if (i.clasificacion === 'Intermedio') s.intermedios++; if (i.clasificacion === 'Proximal') s.proximales++; });
+return s;
+},
+obtenerEstadisticasRuta() {
+const d = this.obtenerRuta();
+const s = { total: d.length, cumple: 0, parcial: 0, noCumple: 0 };
+d.forEach(i => { if (i.cumplimiento === 'Cumple') s.cumple++; if (i.cumplimiento === 'Cumple parcialmente') s.parcial++; if (i.cumplimiento === 'No cumple') s.noCumple++; });
+return s;
+},
+obtenerEstadisticasPromocion() {
+const d = this.obtenerPromocion();
+const s = { total: d.length, cumple: 0, parcial: 0, noCumple: 0, porMomento: {}, porCriticidad: {}, porBarrera: {} };
+d.forEach(i => { if (i.cumplimiento === 'Cumple') s.cumple++; if (i.cumplimiento === 'Cumple parcial') s.parcial++; if (i.cumplimiento === 'No Cumple') s.noCumple++; s.porMomento[i.momento] = (s.porMomento[i.momento] || 0) + 1; s.porCriticidad[i.criticidad] = (s.porCriticidad[i.criticidad] || 0) + 1; s.porBarrera[i.barrera] = (s.porBarrera[i.barrera] || 0) + 1; });
+return s;
+},
+obtenerEstadisticasSintesis() {
+const d = this.obtenerSintesis();
+const s = { total: d.length, alto: 0, medio: 0, bajo: 0, porMomento: {}, porDeterminante: {} };
+d.forEach(i => { if (i.criticidad === 'Alto') s.alto++; if (i.criticidad === 'Medio') s.medio++; if (i.criticidad === 'Bajo') s.bajo++; s.porMomento[i.momento] = (s.porMomento[i.momento] || 0) + 1; s.porDeterminante[i.determinante] = (s.porDeterminante[i.determinante] || 0) + 1; });
+return s;
+},
+obtenerEstadisticasLondres() {
+const d = this.obtenerLondres();
+const s = { total: d.length, totalHechos: 0, totalFactores: 0, totalCausasRaiz: 0, porCategoria: {} };
+d.forEach(l => {
+s.totalHechos += (l.hechos || []).length;
+s.totalFactores += (l.factores || []).length;
+s.totalCausasRaiz += (l.cincoPorques || []).length;
+(l.factores || []).forEach(f => { s.porCategoria[f.categoria] = (s.porCategoria[f.categoria] || 0) + 1; });
+});
+return s;
+}
+};
+
+// ===== FUNCIÓN GLOBAL PARA ACTUALIZAR TODOS LOS SELECTORES DE PARTICIPANTES =====
+function actualizarTodosLosSelectoresParticipantes() {
+const modulos = ['selector', 'hanlon-selector', 'dss-selector', 'ruta-selector', 'promocion-selector', 'sintesis-selector', 'londres-selector', 'pic-selector'];
+modulos.forEach(prefijo => {
+const selRegion = document.getElementById(`${prefijo}-region`);
+const selMunicipio = document.getElementById(`${prefijo}-municipio`);
+const selParticipante = document.getElementById(`${prefijo}-participante`);
+if (selRegion && selMunicipio && selParticipante) {
+const region = selRegion.value;
+const municipio = selMunicipio.value;
+const valorActual = selParticipante.value;
+cargarParticipantesEnSelector(region, municipio, selParticipante);
+// Restaurar selección si aún existe
+if (valorActual && selParticipante.querySelector(`option[value="${valorActual}"]`)) {
+selParticipante.value = valorActual;
+selParticipante.dispatchEvent(new Event('change'));
+}
+}
+});
+}
+
+function cargarParticipantesEnSelector(region, municipio, selectElement) {
+const valorAnterior = selectElement.value;
+selectElement.innerHTML = '<option value="">Seleccione participante...</option>';
+
+let participantes = StorageModule.obtenerParticipantes();
+
+// Filtrar según región y municipio seleccionados
+if (region && region !== 'todas') {
+participantes = participantes.filter(p => p.region === region);
+}
+if (municipio && municipio !== 'todos') {
+participantes = participantes.filter(p => p.municipio === municipio);
+}
+
+if (participantes.length === 0) {
+selectElement.innerHTML = '<option value="">No hay participantes disponibles</option>';
+selectElement.disabled = true;
+return;
+}
+
+selectElement.disabled = false;
+participantes.forEach(p => {
+selectElement.innerHTML += `<option value="${p.id}">${p.nombres} - ${p.cargo} (${p.region} - ${p.municipio})</option>`;
+});
+
+// Restaurar selección si aún existe
+if (valorAnterior && selectElement.querySelector(`option[value="${valorAnterior}"]`)) {
+selectElement.value = valorAnterior;
+}
+}
+
+// ===== MÓDULO DE REGIONES =====
+const RegionesModule = {
+init() {
+const selects = ['region', 'filtro-region', 'selector-region', 'hanlon-selector-region', 'dss-selector-region', 'ruta-selector-region', 'promocion-selector-region', 'sintesis-selector-region', 'londres-selector-region', 'filtro-londres-region', 'pic-selector-region'];
+selects.forEach(id => {
+const sel = document.getElementById(id);
+if (sel) Object.keys(DATOS_REGIONES).forEach(r => { sel.innerHTML += `<option value="${r}">${r}</option>`; });
+});
+document.getElementById('region').addEventListener('change', e => this.cargarMunicipios(e.target.value, 'municipio'));
+
+// Listeners para TODOS los selectores de región/municipio
+const modulos = ['selector', 'hanlon-selector', 'dss-selector', 'ruta-selector', 'promocion-selector', 'sintesis-selector', 'londres-selector', 'pic-selector'];
+modulos.forEach(prefijo => {
+const selR = document.getElementById(`${prefijo}-region`);
+const selM = document.getElementById(`${prefijo}-municipio`);
+const selP = document.getElementById(`${prefijo}-participante`);
+if (selR) selR.addEventListener('change', () => {
+this.cargarMunicipios(selR.value, `${prefijo}-municipio`, true);
+if (selP) cargarParticipantesEnSelector(selR.value, selM ? selM.value : 'todos', selP);
+});
+if (selM) selM.addEventListener('change', () => {
+if (selP) cargarParticipantesEnSelector(selR ? selR.value : 'todas', selM.value, selP);
+});
+});
+
+// Filtros de consulta
+document.getElementById('filtro-region').addEventListener('change', e => this.cargarMunicipios(e.target.value, 'filtro-municipio', true));
+document.getElementById('filtro-londres-region').addEventListener('change', e => this.cargarMunicipios(e.target.value, 'filtro-londres-municipio', true));
+},
+cargarMunicipios(region, selectId, esFiltro = false) {
+const sel = document.getElementById(selectId);
+if (!sel) return;
+sel.innerHTML = '';
+if (!region || region === 'todas') {
+sel.innerHTML = esFiltro ? '<option value="todos">Todos los municipios</option>' : '<option value="">Primero seleccione región...</option>';
+if (!esFiltro) sel.disabled = true;
+return;
+}
+sel.disabled = false;
+sel.innerHTML = esFiltro ? '<option value="todos">Todos</option>' : '<option value="">Seleccionar municipio...</option>';
+DATOS_REGIONES[region].forEach(m => { sel.innerHTML += `<option value="${m}">${m}</option>`; });
+}
+};
+
+// ===== MÓDULO DE REGISTRO =====
+const RegistroModule = {
+init() { document.getElementById('form-registro').addEventListener('submit', e => this.manejarSubmit(e)); },
+manejarSubmit(e) {
+e.preventDefault();
+const p = {
+region: document.getElementById('region').value, municipio: document.getElementById('municipio').value,
+rolMesa: document.getElementById('rol-mesa').value, nombres: document.getElementById('nombres').value.trim(),
+tipoDoc: document.getElementById('tipo-doc').value, numeroDoc: document.getElementById('numero-doc').value.trim(),
+cargo: document.getElementById('cargo').value.trim(), institucion: document.getElementById('institucion').value.trim(),
+dependencia: document.getElementById('dependencia').value.trim(), telefono: document.getElementById('telefono').value.trim(),
+correo: document.getElementById('correo').value.trim(), observaciones: document.getElementById('observaciones').value.trim()
+};
+StorageModule.agregarParticipante(p);
+this.mostrarMensaje('✅ Participante registrado exitosamente. Ya puede seleccionarlo en las demás secciones.', 'success');
+e.target.reset();
+document.getElementById('municipio').disabled = true;
+document.getElementById('municipio').innerHTML = '<option value="">Primero seleccione región...</option>';
+// ACTUALIZAR TODOS LOS SELECTORES DE PARTICIPANTES EN TODOS LOS MÓDULOS
+actualizarTodosLosSelectoresParticipantes();
+ConsultaModule.actualizarParticipantes();
+ConsultaModule.actualizarPromocion();
+ConsultaModule.actualizarSintesis();
+ConsultaModule.actualizarLondres();
+EstadisticasModule.actualizar();
+},
+mostrarMensaje(t, tipo) {
+const s = document.getElementById('status-registro');
+s.textContent = t; s.className = `status-message ${tipo}`; s.style.display = 'block';
+setTimeout(() => s.style.display = 'none', 4000);
+}
+};
+
+// ===== MÓDULO DE MORBILIDAD =====
+const MorbilidadModule = {
+init() {
+document.getElementById('form-morbilidad').addEventListener('submit', e => this.manejarSubmit(e));
+document.getElementById('selector-participante').addEventListener('change', e => this.mostrarInfoParticipante(e.target.value));
+},
+actualizarSelectorParticipantes() {
+const region = document.getElementById('selector-region').value;
+const municipio = document.getElementById('selector-municipio').value;
+const sel = document.getElementById('selector-participante');
+cargarParticipantesEnSelector(region, municipio, sel);
+},
+mostrarInfoParticipante(id) {
+const info = document.getElementById('persona-info');
+if (!id) { info.classList.remove('active'); info.innerHTML = ''; return; }
+const p = StorageModule.obtenerParticipante(parseInt(id));
+if (!p) return;
+info.innerHTML = `<p><strong>Nombre:</strong> ${p.nombres}</p><p><strong>Cargo:</strong> ${p.cargo}</p><p><strong>Institución:</strong> ${p.institucion}</p><p><strong>Región:</strong> ${p.region} | <strong>Municipio:</strong> ${p.municipio}</p>`;
+info.classList.add('active');
+this.mostrarMorbilidadesParticipante(parseInt(id));
+},
+mostrarMorbilidadesParticipante(pid) {
+const m = StorageModule.obtenerMorbilidadesPorParticipante(pid);
+const c = document.getElementById('morbilidad-lista');
+if (m.length === 0) { c.innerHTML = '<div class="empty-state"><div class="icon">📭</div><p>Sin registros</p></div>'; return; }
+c.innerHTML = m.map(x => `<div class="morbilidad-item"><div class="morbilidad-item-header"><strong>${x.servicioHospitalario} - ${x.causaMorbilidad}</strong><button class="btn btn-danger" onclick="MorbilidadModule.eliminar(${x.id}, ${pid})">🗑️</button></div><p><strong>Frecuencia:</strong> ${x.frecuenciaCasos} casos</p></div>`).join('');
+},
+manejarSubmit(e) {
+e.preventDefault();
+const pid = parseInt(document.getElementById('selector-participante').value);
+if (!pid) { this.mostrarMensaje('⚠️ Seleccione participante', 'error'); return; }
+const m = {
+participanteId: pid, servicioHospitalario: document.getElementById('servicio-hospitalario').value,
+servicioHabilitado: document.getElementById('servicio-habilitado').value, fuenteInfo: document.getElementById('fuente-info').value,
+causaMorbilidad: document.getElementById('causa-morbilidad').value.trim(), frecuenciaCasos: document.getElementById('frecuencia-casos').value,
+ordenFrecuencia: document.getElementById('orden-frecuencia').value, observaciones: document.getElementById('observaciones-morbilidad').value.trim()
+};
+StorageModule.agregarMorbilidad(m);
+this.mostrarMensaje('✅ Registro guardado', 'success');
+e.target.reset();
+this.mostrarMorbilidadesParticipante(pid);
+ConsultaModule.actualizarParticipantes();
+EstadisticasModule.actualizar();
+},
+eliminar(id, pid) { if (confirm('¿Eliminar?')) { StorageModule.eliminarMorbilidad(id); this.mostrarMorbilidadesParticipante(pid); ConsultaModule.actualizarParticipantes(); EstadisticasModule.actualizar(); } },
+mostrarMensaje(t, tipo) { const s = document.getElementById('status-morbilidad'); s.textContent = t; s.className = `status-message ${tipo}`; s.style.display = 'block'; setTimeout(() => s.style.display = 'none', 3000); }
+};
+
+// ===== MÓDULO DE HANLON =====
+const HanlonModule = {
+init() {
+document.getElementById('form-hanlon').addEventListener('submit', e => this.manejarSubmit(e));
+document.getElementById('hanlon-selector-participante').addEventListener('change', e => { this.actualizarSelectorMorbilidad(e.target.value); this.mostrarInfoParticipante(e.target.value); });
+document.getElementById('hanlon-selector-morbilidad').addEventListener('change', e => this.mostrarInfoMorbilidad(e.target.value));
+['hanlon-magnitud', 'hanlon-severidad', 'hanlon-eficacia', 'hanlon-factibilidad'].forEach(id => { document.getElementById(id).addEventListener('change', () => this.calcularPuntaje()); });
+this.inicializarOpcionesNumericas();
+},
+inicializarOpcionesNumericas() {
+['hanlon-magnitud', 'hanlon-severidad', 'hanlon-eficacia', 'hanlon-factibilidad'].forEach(id => {
+const sel = document.getElementById(id);
+for (let i = 0; i <= 10; i++) sel.innerHTML += `<option value="${i}">${i}</option>`;
+});
+},
+actualizarSelectorParticipantes() {
+const region = document.getElementById('hanlon-selector-region').value;
+const municipio = document.getElementById('hanlon-selector-municipio').value;
+const sel = document.getElementById('hanlon-selector-participante');
+cargarParticipantesEnSelector(region, municipio, sel);
+},
+actualizarSelectorMorbilidad(pid) {
+const sel = document.getElementById('hanlon-selector-morbilidad');
+sel.innerHTML = ''; sel.disabled = true;
+if (!pid) { sel.innerHTML = '<option value="">Primero seleccione un participante...</option>'; return; }
+const m = StorageModule.obtenerMorbilidadesPorParticipante(parseInt(pid));
+if (m.length === 0) { sel.innerHTML = '<option value="">Sin registros de morbilidad</option>'; return; }
+sel.disabled = false;
+sel.innerHTML = '<option value="">Seleccionar registro...</option>';
+m.forEach(x => { sel.innerHTML += `<option value="${x.id}">${x.servicioHospitalario} - ${x.causaMorbilidad}</option>`; });
+},
+mostrarInfoParticipante(pid) {
+const info = document.getElementById('hanlon-morbilidad-info');
+if (!pid) { info.classList.remove('active'); info.innerHTML = ''; return; }
+const p = StorageModule.obtenerParticipante(parseInt(pid));
+if (!p) return;
+info.innerHTML = `<p><strong>Nombre:</strong> ${p.nombres}</p><p><strong>Institución:</strong> ${p.institucion}</p>`;
+info.classList.add('active');
+this.mostrarHanlonParticipante(parseInt(pid));
+},
+mostrarInfoMorbilidad(mid) {
+if (!mid) return;
+const m = StorageModule.obtenerMorbilidad(parseInt(mid));
+const p = StorageModule.obtenerParticipante(m.participanteId);
+const info = document.getElementById('hanlon-morbilidad-info');
+info.innerHTML = `<p><strong>Participante:</strong> ${p.nombres}</p><p><strong>Causa:</strong> ${m.causaMorbilidad}</p>`;
+info.classList.add('active');
+},
+calcularPuntaje() {
+const a = parseFloat(document.getElementById('hanlon-magnitud').value) || 0;
+const b = parseFloat(document.getElementById('hanlon-severidad').value) || 0;
+const c = parseFloat(document.getElementById('hanlon-eficacia').value) || 0;
+const d = parseFloat(document.getElementById('hanlon-factibilidad').value) || 0;
+const puntaje = a + (b * c * d);
+document.getElementById('hanlon-puntaje-preview').textContent = `Puntaje: ${puntaje.toFixed(1)}`;
+document.getElementById('hanlon-puntaje-final').value = puntaje.toFixed(1);
+const hanlon = StorageModule.obtenerHanlon();
+const todos = [...hanlon.map(h => h.puntajeFinal), puntaje].sort((x, y) => y - x);
+document.getElementById('hanlon-orden-prioridad').value = todos.indexOf(puntaje) + 1;
+},
+mostrarHanlonParticipante(pid) {
+const h = StorageModule.obtenerHanlonPorParticipante(pid);
+const c = document.getElementById('hanlon-lista');
+if (h.length === 0) { c.innerHTML = '<div class="empty-state"><div class="icon">📭</div><p>Sin registros</p></div>'; return; }
+const ord = h.sort((a, b) => b.puntajeFinal - a.puntajeFinal);
+c.innerHTML = ord.map((x, idx) => {
+const m = StorageModule.obtenerMorbilidad(x.morbilidadId);
+return `<div class="hanlon-item"><div class="hanlon-item-header"><strong>${m ? m.causaMorbilidad : 'N/A'} - Puntaje: <span class="puntaje-display">${x.puntajeFinal}</span></strong><button class="btn btn-danger" onclick="HanlonModule.eliminar(${x.id}, ${pid})">🗑️</button></div><p><strong>Trazador:</strong> ${x.trazador}</p></div>`;
+}).join('');
+},
+manejarSubmit(e) {
+e.preventDefault();
+const pid = parseInt(document.getElementById('hanlon-selector-participante').value);
+const mid = parseInt(document.getElementById('hanlon-selector-morbilidad').value);
+if (!pid || !mid) { this.mostrarMensaje('⚠️ Seleccione participante y morbilidad', 'error'); return; }
+const a = parseFloat(document.getElementById('hanlon-magnitud').value);
+const b = parseFloat(document.getElementById('hanlon-severidad').value);
+const c = parseFloat(document.getElementById('hanlon-eficacia').value);
+const d = parseFloat(document.getElementById('hanlon-factibilidad').value);
+const puntaje = a + (b * c * d);
+const m = StorageModule.obtenerMorbilidad(mid);
+const p = StorageModule.obtenerParticipante(pid);
+const h = {
+participanteId: pid, morbilidadId: mid, entidad: p.institucion,
+servicioHospitalario: m.servicioHospitalario, causaMorbilidad: m.causaMorbilidad,
+magnitud: a, severidad: b, eficacia: c, factibilidad: d,
+puntajeFinal: puntaje, ordenPrioridad: 0,
+trazador: document.getElementById('hanlon-trazador').value,
+observaciones: document.getElementById('hanlon-observaciones').value.trim()
+};
+StorageModule.agregarHanlon(h);
+StorageModule.recalcularOrdenPrioridad();
+this.mostrarMensaje('✅ Hanlon guardado', 'success');
+e.target.reset();
+document.getElementById('hanlon-puntaje-final').value = '';
+document.getElementById('hanlon-orden-prioridad').value = '';
+document.getElementById('hanlon-puntaje-preview').textContent = 'Puntaje: 0';
+this.mostrarHanlonParticipante(pid);
+ConsultaModule.actualizarParticipantes();
+EstadisticasModule.actualizar();
+},
+eliminar(id, pid) { if (confirm('¿Eliminar?')) { StorageModule.eliminarHanlon(id); StorageModule.recalcularOrdenPrioridad(); this.mostrarHanlonParticipante(pid); ConsultaModule.actualizarParticipantes(); EstadisticasModule.actualizar(); } },
+mostrarMensaje(t, tipo) { const s = document.getElementById('status-hanlon'); s.textContent = t; s.className = `status-message ${tipo}`; s.style.display = 'block'; setTimeout(() => s.style.display = 'none', 3000); }
+};
+
+// ===== MÓDULO DSS =====
+const DSSModule = {
+init() {
+document.getElementById('form-dss').addEventListener('submit', e => this.manejarSubmit(e));
+document.getElementById('dss-selector-participante').addEventListener('change', e => { this.actualizarSelectorTrazador(e.target.value); this.mostrarInfoParticipante(e.target.value); });
+document.getElementById('dss-selector-trazador').addEventListener('change', e => this.mostrarInfoTrazador(e.target.value));
+},
+actualizarSelectorParticipantes() {
+const region = document.getElementById('dss-selector-region').value;
+const municipio = document.getElementById('dss-selector-municipio').value;
+const sel = document.getElementById('dss-selector-participante');
+cargarParticipantesEnSelector(region, municipio, sel);
+},
+actualizarSelectorTrazador(pid) {
+const sel = document.getElementById('dss-selector-trazador');
+sel.innerHTML = ''; sel.disabled = true;
+if (!pid) { sel.innerHTML = '<option value="">Primero seleccione un participante...</option>'; return; }
+const hanlon = StorageModule.obtenerHanlonPorParticipante(parseInt(pid)).filter(h => h.trazador === 'Sí');
+if (hanlon.length === 0) { sel.innerHTML = '<option value="">Sin problemas trazadores</option>'; return; }
+sel.disabled = false;
+sel.innerHTML = '<option value="">Seleccionar problema trazador...</option>';
+hanlon.forEach(h => { const m = StorageModule.obtenerMorbilidad(h.morbilidadId); sel.innerHTML += `<option value="${h.id}">${m ? m.causaMorbilidad : ''} - ${h.puntajeFinal}</option>`; });
+},
+mostrarInfoParticipante(pid) {
+const info = document.getElementById('dss-trazador-info');
+if (!pid) { info.classList.remove('active'); info.innerHTML = ''; return; }
+const p = StorageModule.obtenerParticipante(parseInt(pid));
+if (!p) return;
+info.innerHTML = `<p><strong>Nombre:</strong> ${p.nombres}</p><p><strong>Institución:</strong> ${p.institucion}</p>`;
+info.classList.add('active');
+this.mostrarDSSDeTrazador(null);
+},
+mostrarInfoTrazador(hid) {
+const info = document.getElementById('dss-trazador-info');
+if (!hid) { this.mostrarDSSDeTrazador(null); return; }
+const h = StorageModule.obtenerHanlon(parseInt(hid));
+const p = StorageModule.obtenerParticipante(h.participanteId);
+const m = StorageModule.obtenerMorbilidad(h.morbilidadId);
+info.innerHTML = `<p><strong>Participante:</strong> ${p.nombres}</p><p><strong>Problema Trazador:</strong> ${m ? m.causaMorbilidad : ''}</p>`;
+info.classList.add('active');
+this.mostrarDSSDeTrazador(parseInt(hid));
+},
+mostrarDSSDeTrazador(hid) {
+const c = document.getElementById('dss-lista');
+if (!hid) { c.innerHTML = '<div class="empty-state"><div class="icon">📭</div><p>Seleccione un problema trazador</p></div>'; return; }
+const dss = StorageModule.obtenerDSSPorHanlon(hid);
+if (dss.length === 0) { c.innerHTML = '<div class="empty-state"><div class="icon">📭</div><p>Sin DSS</p></div>'; return; }
+c.innerHTML = dss.map(x => `<div class="dss-item"><div class="dss-item-header"><strong><span class="badge badge-dss-${x.clasificacion.toLowerCase()}">${x.clasificacion}</span> ${x.evidencia}</strong><button class="btn btn-danger" onclick="DSSModule.eliminar(${x.id}, ${hid})">🗑️</button></div><p><strong>Barrera:</strong> ${x.barrera}</p><p><strong>Oportunidad:</strong> ${x.oportunidad}</p></div>`).join('');
+},
+manejarSubmit(e) {
+e.preventDefault();
+const hid = parseInt(document.getElementById('dss-selector-trazador').value);
+if (!hid) { this.mostrarMensaje('⚠️ Seleccione trazador', 'error'); return; }
+const h = StorageModule.obtenerHanlon(hid);
+const dss = {
+participanteId: h.participanteId, hanlonId: hid,
+clasificacion: document.getElementById('dss-clasificacion').value, evidencia: document.getElementById('dss-evidencia').value,
+relacion: document.getElementById('dss-relacion').value, incidencia: document.getElementById('dss-incidencia').value,
+barrera: document.getElementById('dss-barrera').value.trim(), oportunidad: document.getElementById('dss-oportunidad').value.trim(),
+preliminar: document.getElementById('dss-preliminar').value, observaciones: document.getElementById('dss-observaciones').value.trim()
+};
+StorageModule.agregarDSS(dss);
+this.mostrarMensaje('✅ DSS guardado', 'success');
+e.target.reset();
+this.mostrarDSSDeTrazador(hid);
+ConsultaModule.actualizarParticipantes();
+EstadisticasModule.actualizar();
+},
+eliminar(id, hid) { if (confirm('¿Eliminar?')) { StorageModule.eliminarDSS(id); this.mostrarDSSDeTrazador(hid); ConsultaModule.actualizarParticipantes(); EstadisticasModule.actualizar(); } },
+mostrarMensaje(t, tipo) { const s = document.getElementById('status-dss'); s.textContent = t; s.className = `status-message ${tipo}`; s.style.display = 'block'; setTimeout(() => s.style.display = 'none', 3000); }
+};
+
+// ===== MÓDULO RUTA MATERNO PERINATAL =====
+const RutaModule = {
+init() {
+document.getElementById('form-ruta').addEventListener('submit', e => this.manejarSubmit(e));
+document.getElementById('ruta-selector-participante').addEventListener('change', e => { this.actualizarSelectorTrazador(e.target.value); this.mostrarInfoParticipante(e.target.value); });
+document.getElementById('ruta-selector-trazador').addEventListener('change', e => this.mostrarInfoTrazador(e.target.value));
+document.getElementById('ruta-momento').addEventListener('change', e => this.actualizarActividades(e.target.value));
+document.getElementById('ruta-meta-establecida').addEventListener('input', () => this.calcularBrecha());
+document.getElementById('ruta-meta-alcanzada').addEventListener('input', () => this.calcularBrecha());
+this.inicializarMomentos();
+},
+inicializarMomentos() { const sel = document.getElementById('ruta-momento'); Object.keys(DATOS_RUTA).forEach(m => { sel.innerHTML += `<option value="${m}">${m}</option>`; }); },
+actualizarActividades(momento) {
+const sel = document.getElementById('ruta-actividad');
+sel.innerHTML = '';
+if (!momento) { sel.innerHTML = '<option value="">Primero seleccione momento...</option>'; sel.disabled = true; return; }
+sel.disabled = false;
+sel.innerHTML = '<option value="">Seleccionar actividad...</option>';
+DATOS_RUTA[momento].forEach(a => { sel.innerHTML += `<option value="${a}">${a}</option>`; });
+},
+calcularBrecha() {
+const est = parseFloat(document.getElementById('ruta-meta-establecida').value);
+const alc = parseFloat(document.getElementById('ruta-meta-alcanzada').value);
+if (!isNaN(est) && !isNaN(alc)) { document.getElementById('ruta-brecha').value = (est - alc).toFixed(2); }
+else { document.getElementById('ruta-brecha').value = ''; }
+},
+actualizarSelectorParticipantes() {
+const region = document.getElementById('ruta-selector-region').value;
+const municipio = document.getElementById('ruta-selector-municipio').value;
+const sel = document.getElementById('ruta-selector-participante');
+cargarParticipantesEnSelector(region, municipio, sel);
+},
+actualizarSelectorTrazador(pid) {
+const sel = document.getElementById('ruta-selector-trazador');
+sel.innerHTML = ''; sel.disabled = true;
+if (!pid) return;
+const hanlon = StorageModule.obtenerHanlonPorParticipante(parseInt(pid)).filter(h => h.trazador === 'Sí');
+if (hanlon.length === 0) { sel.innerHTML = '<option value="">Sin problemas trazadores</option>'; return; }
+sel.disabled = false;
+sel.innerHTML = '<option value="">Seleccionar problema trazador...</option>';
+hanlon.forEach(h => { const m = StorageModule.obtenerMorbilidad(h.morbilidadId); sel.innerHTML += `<option value="${h.id}">${m ? m.causaMorbilidad : ''} - ${h.puntajeFinal}</option>`; });
+},
+mostrarInfoParticipante(pid) {
+const info = document.getElementById('ruta-trazador-info');
+if (!pid) { info.classList.remove('active'); info.innerHTML = ''; return; }
+const p = StorageModule.obtenerParticipante(parseInt(pid));
+if (!p) return;
+info.innerHTML = `<p><strong>Nombre:</strong> ${p.nombres}</p><p><strong>Institución:</strong> ${p.institucion}</p>`;
+info.classList.add('active');
+this.mostrarRutaDeTrazador(null);
+},
+mostrarInfoTrazador(hid) {
+const info = document.getElementById('ruta-trazador-info');
+if (!hid) { this.mostrarRutaDeTrazador(null); return; }
+const h = StorageModule.obtenerHanlon(parseInt(hid));
+const p = StorageModule.obtenerParticipante(h.participanteId);
+const m = StorageModule.obtenerMorbilidad(h.morbilidadId);
+info.innerHTML = `<p><strong>Participante:</strong> ${p.nombres}</p><p><strong>Problema Trazador:</strong> ${m ? m.causaMorbilidad : ''}</p>`;
+info.classList.add('active');
+this.mostrarRutaDeTrazador(parseInt(hid));
+},
+mostrarRutaDeTrazador(hid) {
+const c = document.getElementById('ruta-lista');
+if (!hid) { c.innerHTML = '<div class="empty-state"><div class="icon">📭</div><p>Seleccione un problema trazador</p></div>'; return; }
+const ruta = StorageModule.obtenerRutaPorHanlon(hid);
+if (ruta.length === 0) { c.innerHTML = '<div class="empty-state"><div class="icon">📭</div><p>Sin registros</p></div>'; return; }
+c.innerHTML = ruta.map(x => `<div class="ruta-item"><div class="ruta-item-header"><strong>${x.momento} - ${x.actividad}</strong><button class="btn btn-danger" onclick="RutaModule.eliminar(${x.id}, ${hid})">🗑️</button></div><p><strong>Cumplimiento:</strong> ${x.cumplimiento}</p></div>`).join('');
+},
+manejarSubmit(e) {
+e.preventDefault();
+const hid = parseInt(document.getElementById('ruta-selector-trazador').value);
+if (!hid) { this.mostrarMensaje('⚠️ Seleccione trazador', 'error'); return; }
+const h = StorageModule.obtenerHanlon(hid);
+const r = {
+participanteId: h.participanteId, hanlonId: hid,
+momento: document.getElementById('ruta-momento').value, actividad: document.getElementById('ruta-actividad').value,
+atencion: document.getElementById('ruta-atencion').value, indicador: document.getElementById('ruta-indicador').value,
+metaEstablecida: document.getElementById('ruta-meta-establecida').value.trim(), metaAlcanzada: document.getElementById('ruta-meta-alcanzada').value.trim(),
+brecha: document.getElementById('ruta-brecha').value, semaforo: document.getElementById('ruta-semaforo').value,
+evidencia: document.getElementById('ruta-evidencia').value, cumplimiento: document.getElementById('ruta-cumplimiento').value,
+brechaIdentificada: document.getElementById('ruta-brecha-identificada').value.trim(), barrera: document.getElementById('ruta-barrera').value,
+determinante: document.getElementById('ruta-determinante').value, relacionTrazador: document.getElementById('ruta-relacion-trazador').value,
+criticidad: document.getElementById('ruta-criticidad').value, oportunidad: document.getElementById('ruta-oportunidad').value.trim(),
+responsable: document.getElementById('ruta-responsable').value.trim(), observaciones: document.getElementById('ruta-observaciones').value.trim()
+};
+StorageModule.agregarRuta(r);
+this.mostrarMensaje('✅ Registro guardado', 'success');
+e.target.reset();
+document.getElementById('ruta-actividad').disabled = true;
+document.getElementById('ruta-actividad').innerHTML = '<option value="">Primero seleccione momento...</option>';
+this.mostrarRutaDeTrazador(hid);
+ConsultaModule.actualizarParticipantes();
+EstadisticasModule.actualizar();
+},
+eliminar(id, hid) { if (confirm('¿Eliminar?')) { StorageModule.eliminarRuta(id); this.mostrarRutaDeTrazador(hid); ConsultaModule.actualizarParticipantes(); EstadisticasModule.actualizar(); } },
+mostrarMensaje(t, tipo) { const s = document.getElementById('status-ruta'); s.textContent = t; s.className = `status-message ${tipo}`; s.style.display = 'block'; setTimeout(() => s.style.display = 'none', 3000); }
+};
+
+// ===== MÓDULO RUTA PROMOCIÓN Y MANTENIMIENTO =====
+const PromocionModule = {
+init() {
+document.getElementById('form-promocion').addEventListener('submit', e => this.manejarSubmit(e));
+document.getElementById('promocion-selector-participante').addEventListener('change', e => { this.actualizarSelectorTrazador(e.target.value); this.mostrarInfoParticipante(e.target.value); });
+document.getElementById('promocion-selector-trazador').addEventListener('change', e => this.mostrarInfoTrazador(e.target.value));
+document.getElementById('promocion-momento').addEventListener('change', e => this.actualizarAtenciones(e.target.value));
+document.getElementById('promocion-atencion').addEventListener('change', e => this.actualizarActividades(e.target.value));
+document.getElementById('promocion-meta-establecida').addEventListener('input', () => this.calcularBrecha());
+document.getElementById('promocion-meta-alcanzada').addEventListener('input', () => this.calcularBrecha());
+this.inicializarMomentos();
+},
+inicializarMomentos() { const sel = document.getElementById('promocion-momento'); Object.keys(DATOS_PROMOCION).forEach(m => { sel.innerHTML += `<option value="${m}">${m}</option>`; }); },
+actualizarAtenciones(momento) {
+const sel = document.getElementById('promocion-atencion');
+const selAct = document.getElementById('promocion-actividad');
+sel.innerHTML = ''; sel.disabled = true;
+selAct.innerHTML = '<option value="">Primero seleccione atención clave...</option>'; selAct.disabled = true;
+if (!momento) return;
+sel.disabled = false;
+sel.innerHTML = '<option value="">Seleccionar atención clave...</option>';
+Object.keys(DATOS_PROMOCION[momento]).forEach(a => { sel.innerHTML += `<option value="${a}">${a}</option>`; });
+},
+actualizarActividades(atencion) {
+const momento = document.getElementById('promocion-momento').value;
+const sel = document.getElementById('promocion-actividad');
+sel.innerHTML = '';
+if (!momento || !atencion) { sel.innerHTML = '<option value="">Primero seleccione atención clave...</option>'; sel.disabled = true; return; }
+sel.disabled = false;
+sel.innerHTML = '<option value="">Seleccionar actividad...</option>';
+DATOS_PROMOCION[momento][atencion].forEach(a => { sel.innerHTML += `<option value="${a}">${a}</option>`; });
+},
+calcularBrecha() {
+const est = parseFloat(document.getElementById('promocion-meta-establecida').value);
+const alc = parseFloat(document.getElementById('promocion-meta-alcanzada').value);
+if (!isNaN(est) && !isNaN(alc)) { document.getElementById('promocion-brecha').value = (est - alc).toFixed(2); }
+else { document.getElementById('promocion-brecha').value = ''; }
+},
+actualizarSelectorParticipantes() {
+const region = document.getElementById('promocion-selector-region').value;
+const municipio = document.getElementById('promocion-selector-municipio').value;
+const sel = document.getElementById('promocion-selector-participante');
+cargarParticipantesEnSelector(region, municipio, sel);
+},
+actualizarSelectorTrazador(pid) {
+const sel = document.getElementById('promocion-selector-trazador');
+sel.innerHTML = ''; sel.disabled = true;
+if (!pid) return;
+const hanlon = StorageModule.obtenerHanlonPorParticipante(parseInt(pid)).filter(h => h.trazador === 'Sí');
+if (hanlon.length === 0) { sel.innerHTML = '<option value="">Sin problemas trazadores</option>'; return; }
+sel.disabled = false;
+sel.innerHTML = '<option value="">Seleccionar problema trazador...</option>';
+hanlon.forEach(h => { const m = StorageModule.obtenerMorbilidad(h.morbilidadId); sel.innerHTML += `<option value="${h.id}">${m ? m.causaMorbilidad : ''} - ${h.puntajeFinal}</option>`; });
+},
+mostrarInfoParticipante(pid) {
+const info = document.getElementById('promocion-trazador-info');
+if (!pid) { info.classList.remove('active'); info.innerHTML = ''; return; }
+const p = StorageModule.obtenerParticipante(parseInt(pid));
+if (!p) return;
+info.innerHTML = `<p><strong>Nombre:</strong> ${p.nombres}</p><p><strong>Institución:</strong> ${p.institucion}</p>`;
+info.classList.add('active');
+this.mostrarPromocionDeTrazador(null);
+},
+mostrarInfoTrazador(hid) {
+const info = document.getElementById('promocion-trazador-info');
+if (!hid) { this.mostrarPromocionDeTrazador(null); return; }
+const h = StorageModule.obtenerHanlon(parseInt(hid));
+const p = StorageModule.obtenerParticipante(h.participanteId);
+const m = StorageModule.obtenerMorbilidad(h.morbilidadId);
+info.innerHTML = `<p><strong>Participante:</strong> ${p.nombres}</p><p><strong>Problema Trazador:</strong> ${m ? m.causaMorbilidad : ''}</p>`;
+info.classList.add('active');
+this.mostrarPromocionDeTrazador(parseInt(hid));
+},
+mostrarPromocionDeTrazador(hid) {
+const c = document.getElementById('promocion-lista');
+if (!hid) { c.innerHTML = '<div class="empty-state"><div class="icon">📭</div><p>Seleccione un problema trazador</p></div>'; return; }
+const prom = StorageModule.obtenerPromocionPorHanlon(hid);
+if (prom.length === 0) { c.innerHTML = '<div class="empty-state"><div class="icon">📭</div><p>Sin registros</p></div>'; return; }
+c.innerHTML = prom.map(x => {
+const badgeCumple = x.cumplimiento === 'Cumple' ? 'badge-cumple' : x.cumplimiento === 'Cumple parcial' ? 'badge-cumple-parcial' : x.cumplimiento === 'No Cumple' ? 'badge-no-cumple' : '';
+const badgeCrit = x.criticidad === 'Alto' ? 'badge-incidencia-alto' : x.criticidad === 'Medio' ? 'badge-incidencia-medio' : 'badge-incidencia-bajo';
+return `<div class="ruta-item"><div class="ruta-item-header"><strong>${x.momento} - ${x.atencion} - ${x.actividad}</strong><button class="btn btn-danger" onclick="PromocionModule.eliminar(${x.id}, ${hid})">🗑️</button></div><p><strong>Cumplimiento:</strong> <span class="badge ${badgeCumple}">${x.cumplimiento}</span> | <strong>Criticidad:</strong> <span class="badge ${badgeCrit}">${x.criticidad}</span></p><p><strong>Brecha:</strong> ${x.brecha || 'N/A'} | <strong>Barrera:</strong> ${x.barrera || 'N/A'}</p>${x.oportunidad ? `<p><strong>Oportunidad:</strong> ${x.oportunidad}</p>` : ''}</div>`;
+}).join('');
+},
+manejarSubmit(e) {
+e.preventDefault();
+const hid = parseInt(document.getElementById('promocion-selector-trazador').value);
+if (!hid) { this.mostrarMensaje('⚠️ Seleccione trazador', 'error'); return; }
+const h = StorageModule.obtenerHanlon(hid);
+const p = {
+participanteId: h.participanteId, hanlonId: hid,
+momento: document.getElementById('promocion-momento').value, atencion: document.getElementById('promocion-atencion').value,
+actividad: document.getElementById('promocion-actividad').value, indicador: document.getElementById('promocion-indicador').value.trim(),
+metaEstablecida: document.getElementById('promocion-meta-establecida').value.trim(), metaAlcanzada: document.getElementById('promocion-meta-alcanzada').value.trim(),
+brecha: document.getElementById('promocion-brecha').value, semaforo: document.getElementById('promocion-semaforo').value,
+evidencia: document.getElementById('promocion-evidencia').value, cumplimiento: document.getElementById('promocion-cumplimiento').value,
+brechaIdentificada: document.getElementById('promocion-brecha-identificada').value.trim(), barrera: document.getElementById('promocion-barrera').value,
+determinante: document.getElementById('promocion-determinante').value, relacionTrazador: document.getElementById('promocion-relacion-trazador').value,
+criticidad: document.getElementById('promocion-criticidad').value, oportunidad: document.getElementById('promocion-oportunidad').value.trim(),
+responsable: document.getElementById('promocion-responsable').value.trim(), observaciones: document.getElementById('promocion-observaciones').value.trim()
+};
+StorageModule.agregarPromocion(p);
+this.mostrarMensaje('✅ Registro guardado', 'success');
+e.target.reset();
+document.getElementById('promocion-atencion').disabled = true;
+document.getElementById('promocion-atencion').innerHTML = '<option value="">Primero seleccione momento...</option>';
+document.getElementById('promocion-actividad').disabled = true;
+document.getElementById('promocion-actividad').innerHTML = '<option value="">Primero seleccione atención clave...</option>';
+this.mostrarPromocionDeTrazador(hid);
+ConsultaModule.actualizarParticipantes();
+ConsultaModule.actualizarPromocion();
+EstadisticasModule.actualizar();
+},
+eliminar(id, hid) { if (confirm('¿Eliminar?')) { StorageModule.eliminarPromocion(id); this.mostrarPromocionDeTrazador(hid); ConsultaModule.actualizarParticipantes(); ConsultaModule.actualizarPromocion(); EstadisticasModule.actualizar(); } },
+mostrarMensaje(t, tipo) { const s = document.getElementById('status-promocion'); s.textContent = t; s.className = `status-message ${tipo}`; s.style.display = 'block'; setTimeout(() => s.style.display = 'none', 3000); }
+};
+
+// ===== MÓDULO SÍNTESIS DE BRECHAS =====
+const SintesisModule = {
+init() {
+document.getElementById('form-sintesis').addEventListener('submit', e => this.manejarSubmit(e));
+document.getElementById('sintesis-selector-participante').addEventListener('change', e => { this.actualizarSelectorTrazador(e.target.value); this.mostrarInfoParticipante(e.target.value); });
+document.getElementById('sintesis-selector-trazador').addEventListener('change', e => this.mostrarInfoTrazador(e.target.value));
+},
+actualizarSelectorParticipantes() {
+const region = document.getElementById('sintesis-selector-region').value;
+const municipio = document.getElementById('sintesis-selector-municipio').value;
+const sel = document.getElementById('sintesis-selector-participante');
+cargarParticipantesEnSelector(region, municipio, sel);
+},
+actualizarSelectorTrazador(pid) {
+const sel = document.getElementById('sintesis-selector-trazador');
+sel.innerHTML = ''; sel.disabled = true;
+if (!pid) return;
+const hanlon = StorageModule.obtenerHanlonPorParticipante(parseInt(pid)).filter(h => h.trazador === 'Sí');
+if (hanlon.length === 0) { sel.innerHTML = '<option value="">Sin problemas trazadores</option>'; return; }
+sel.disabled = false;
+sel.innerHTML = '<option value="">Seleccionar problema trazador...</option>';
+hanlon.forEach(h => { const m = StorageModule.obtenerMorbilidad(h.morbilidadId); sel.innerHTML += `<option value="${h.id}">${m ? m.causaMorbilidad : ''} - ${h.puntajeFinal}</option>`; });
+},
+mostrarInfoParticipante(pid) {
+const info = document.getElementById('sintesis-trazador-info');
+if (!pid) { info.classList.remove('active'); info.innerHTML = ''; return; }
+const p = StorageModule.obtenerParticipante(parseInt(pid));
+if (!p) return;
+info.innerHTML = `<p><strong>Nombre:</strong> ${p.nombres}</p><p><strong>Institución:</strong> ${p.institucion}</p>`;
+info.classList.add('active');
+this.mostrarSintesisDeTrazador(null);
+},
+mostrarInfoTrazador(hid) {
+const info = document.getElementById('sintesis-trazador-info');
+if (!hid) { this.mostrarSintesisDeTrazador(null); return; }
+const h = StorageModule.obtenerHanlon(parseInt(hid));
+const p = StorageModule.obtenerParticipante(h.participanteId);
+const m = StorageModule.obtenerMorbilidad(h.morbilidadId);
+info.innerHTML = `<p><strong>Participante:</strong> ${p.nombres}</p><p><strong>Problema Trazador:</strong> ${m ? m.causaMorbilidad : ''}</p>`;
+info.classList.add('active');
+this.mostrarSintesisDeTrazador(parseInt(hid));
+},
+mostrarSintesisDeTrazador(hid) {
+const c = document.getElementById('sintesis-lista');
+if (!hid) { c.innerHTML = '<div class="empty-state"><div class="icon">📭</div><p>Seleccione un problema trazador</p></div>'; return; }
+const sintesis = StorageModule.obtenerSintesisPorHanlon(hid);
+if (sintesis.length === 0) { c.innerHTML = '<div class="empty-state"><div class="icon">📭</div><p>Sin brechas críticas</p></div>'; return; }
+c.innerHTML = sintesis.map(x => `<div class="sintesis-item"><div class="sintesis-item-header"><strong>${x.momento}</strong><button class="btn btn-danger" onclick="SintesisModule.eliminar(${x.id}, ${hid})">🗑️</button></div><p><strong>Brecha:</strong> ${x.brecha}</p><p><strong>Oportunidad:</strong> ${x.oportunidad}</p></div>`).join('');
+},
+manejarSubmit(e) {
+e.preventDefault();
+const hid = parseInt(document.getElementById('sintesis-selector-trazador').value);
+if (!hid) { this.mostrarMensaje('⚠️ Seleccione trazador', 'error'); return; }
+const h = StorageModule.obtenerHanlon(hid);
+const m = StorageModule.obtenerMorbilidad(h.morbilidadId);
+const s = {
+participanteId: h.participanteId, hanlonId: hid, causaMorbilidad: m ? m.causaMorbilidad : '',
+brecha: document.getElementById('sintesis-brecha').value.trim(),
+momento: document.getElementById('sintesis-momento').value,
+determinante: document.getElementById('sintesis-determinante').value,
+relacion: document.getElementById('sintesis-relacion').value,
+oportunidad: document.getElementById('sintesis-oportunidad').value.trim(),
+londres: document.getElementById('sintesis-londres').value.trim(),
+criticidad: 'Alto'
+};
+StorageModule.agregarSintesis(s);
+this.mostrarMensaje('✅ Brecha crítica guardada', 'success');
+e.target.reset();
+this.mostrarSintesisDeTrazador(hid);
+ConsultaModule.actualizarParticipantes();
+ConsultaModule.actualizarSintesis();
+EstadisticasModule.actualizar();
+},
+eliminar(id, hid) { if (confirm('¿Eliminar?')) { StorageModule.eliminarSintesis(id); this.mostrarSintesisDeTrazador(hid); ConsultaModule.actualizarParticipantes(); ConsultaModule.actualizarSintesis(); EstadisticasModule.actualizar(); } },
+mostrarMensaje(t, tipo) { const s = document.getElementById('status-sintesis'); s.textContent = t; s.className = `status-message ${tipo}`; s.style.display = 'block'; setTimeout(() => s.style.display = 'none', 3000); }
+};
+
+// ===== MÓDULO PROTOCOLO DE LONDRES 2024 =====
+const LondonModule = {
+hechoCount: 0, factorCount: 0, porquesCount: 0, intervencionCount: 0,
+init() {
+document.getElementById('form-londres').addEventListener('submit', e => this.manejarSubmit(e));
+document.getElementById('londres-selector-participante').addEventListener('change', e => { this.actualizarSelectorTrazador(e.target.value); this.mostrarInfoParticipante(e.target.value); });
+document.getElementById('londres-selector-trazador').addEventListener('change', e => this.mostrarInfoTrazador(e.target.value));
+this.agregarHecho(); this.agregarFactor(); this.agregarPorques(); this.agregarIntervencion();
+},
+actualizarSelectorParticipantes() {
+const region = document.getElementById('londres-selector-region').value;
+const municipio = document.getElementById('londres-selector-municipio').value;
+const sel = document.getElementById('londres-selector-participante');
+cargarParticipantesEnSelector(region, municipio, sel);
+},
+actualizarSelectorTrazador(pid) {
+const sel = document.getElementById('londres-selector-trazador');
+sel.innerHTML = ''; sel.disabled = true;
+if (!pid) return;
+const hanlon = StorageModule.obtenerHanlonPorParticipante(parseInt(pid)).filter(h => h.trazador === 'Sí');
+if (hanlon.length === 0) { sel.innerHTML = '<option value="">Sin problemas trazadores</option>'; return; }
+sel.disabled = false;
+sel.innerHTML = '<option value="">Seleccionar problema trazador...</option>';
+hanlon.forEach(h => {
+const m = StorageModule.obtenerMorbilidad(h.morbilidadId);
+sel.innerHTML += `<option value="${h.id}">${m ? m.causaMorbilidad : ''} - Puntaje: ${h.puntajeFinal}</option>`;
+});
+},
+mostrarInfoParticipante(pid) {
+const info = document.getElementById('londres-trazador-info');
+if (!pid) { info.classList.remove('active'); info.innerHTML = ''; return; }
+const p = StorageModule.obtenerParticipante(parseInt(pid));
+if (!p) return;
+info.innerHTML = `<p><strong>Nombre:</strong> ${p.nombres}</p><p><strong>Cargo:</strong> ${p.cargo}</p><p><strong>Institución:</strong> ${p.institucion}</p>`;
+info.classList.add('active');
+this.mostrarLondresDeTrazador(null);
+},
+mostrarInfoTrazador(hid) {
+const info = document.getElementById('londres-trazador-info');
+if (!hid) { this.mostrarLondresDeTrazador(null); this.limpiarCamposGenerales(); return; }
+const h = StorageModule.obtenerHanlon(parseInt(hid));
+const p = StorageModule.obtenerParticipante(h.participanteId);
+const m = StorageModule.obtenerMorbilidad(h.morbilidadId);
+info.innerHTML = `<p><strong>Participante:</strong> ${p.nombres}</p><p><strong>Institución:</strong> ${p.institucion}</p><p><strong>Problema Trazador:</strong> ${m ? m.causaMorbilidad : ''}</p><p><strong>Puntaje Hanlon:</strong> ${h.puntajeFinal}</p>`;
+info.classList.add('active');
+document.getElementById('londres-region').value = p.region;
+document.getElementById('londres-entidad').value = p.institucion;
+document.getElementById('londres-servicio').value = h.servicioHospitalario || '';
+document.getElementById('londres-problema').value = m ? m.causaMorbilidad : '';
+document.getElementById('londres-puntaje').value = h.puntajeFinal;
+document.getElementById('londres-problema-seleccionado').value = m ? m.causaMorbilidad : '';
+this.mostrarLondresDeTrazador(parseInt(hid));
+},
+limpiarCamposGenerales() {
+['londres-region', 'londres-entidad', 'londres-servicio', 'londres-problema', 'londres-puntaje', 'londres-problema-seleccionado'].forEach(id => {
+document.getElementById(id).value = '';
+});
+},
+mostrarLondresDeTrazador(hid) {
+const c = document.getElementById('londres-lista');
+if (!hid) { c.innerHTML = '<div class="empty-state"><div class="icon">📭</div><p>Seleccione un problema trazador</p></div>'; return; }
+const londres = StorageModule.obtenerLondresPorHanlon(hid);
+if (londres.length === 0) { c.innerHTML = '<div class="empty-state"><div class="icon">📭</div><p>Sin análisis de Londres registrados</p></div>'; return; }
+c.innerHTML = londres.map(l => {
+const hechosHtml = (l.hechos || []).map(h => `<p>• <strong>${h.momento}</strong>: ${h.hecho}</p>`).join('');
+const factoresHtml = (l.factores || []).map(f => `<p>• <span class="badge badge-london">${f.categoria}</span> ${f.factor} (${f.incidencia})</p>`).join('');
+const causasHtml = (l.cincoPorques || []).map(cp => `<p>• <strong>Causa raíz:</strong> ${cp.causaRaiz}</p>`).join('');
+const intervHtml = (l.intervenciones || []).map(iv => `<p>• <strong>${iv.tipo}</strong> (${iv.prioridad}): ${iv.responsable}</p>`).join('');
+return `<div class="london-item">
+<div class="london-item-header"><strong>🔬 Análisis - ${l.fecha}</strong><button class="btn btn-danger" onclick="LondonModule.eliminar(${l.id}, ${hid})">🗑️</button></div>
+<p><strong>Responsable:</strong> ${l.responsable} | <strong>Equipo:</strong> ${l.equipo}</p>
+<div class="london-detail"><h5>📋 Hechos (${(l.hechos||[]).length})</h5>${hechosHtml || '<p>Sin hechos</p>'}</div>
+<div class="london-detail"><h5>🔍 Factores Contributivos (${(l.factores||[]).length})</h5>${factoresHtml || '<p>Sin factores</p>'}</div>
+<div class="london-detail"><h5>❓ Causas Raíz - 5 Porqués (${(l.cincoPorques||[]).length})</h5>${causasHtml || '<p>Sin análisis</p>'}</div>
+<div class="london-detail"><h5>🎯 Intervenciones (${(l.intervenciones||[]).length})</h5>${intervHtml || '<p>Sin intervenciones</p>'}</div>
+</div>`;
+}).join('');
+},
+agregarHecho() {
+this.hechoCount++;
+const container = document.getElementById('londres-hechos-container');
+const idx = this.hechoCount;
+const momentoOpts = MOMENTOS_PROCESO.map(m => `<option value="${m}">${m}</option>`).join('');
+const fuenteOpts = FUENTES_INFO_HECHOS.map(f => `<option value="${f}">${f}</option>`).join('');
+const barreraOpts = BARRERAS_EXISTENTES.map(b => `<option value="${b}">${b}</option>`).join('');
+const div = document.createElement('div');
+div.className = 'hecho-item';
+div.id = `hecho-${idx}`;
+div.innerHTML = `<div class="hecho-item-header"><strong>Hecho #${idx}</strong><button type="button" class="btn btn-danger" onclick="LondonModule.eliminarHecho(${idx})">🗑️</button></div>
+<div class="form-grid">
+<div class="form-group"><label>Momento/etapa</label><select class="london-hecho-momento"><option value="">Seleccionar...</option>${momentoOpts}</select></div>
+<div class="form-group"><label>Fuente de información</label><select class="london-hecho-fuente"><option value="">Seleccionar...</option>${fuenteOpts}</select></div>
+<div class="form-group full-width"><label>Hecho identificado</label><textarea class="london-hecho-descripcion" placeholder="Describa brevemente qué ocurrió..."></textarea></div>
+<div class="form-group"><label>Barrera existente</label><select class="london-hecho-barrera-ex"><option value="">Seleccionar...</option>${barreraOpts}</select></div>
+<div class="form-group"><label>Barrera que funcionó</label><select class="london-hecho-barrera-func"><option value="">Seleccionar...</option>${barreraOpts}</select></div>
+<div class="form-group"><label>Barrera que falló</label><select class="london-hecho-barrera-falla"><option value="">Seleccionar...</option>${barreraOpts}</select></div>
+<div class="form-group full-width"><label>Observaciones</label><input type="text" class="london-hecho-obs" placeholder="Observaciones..."></div>
+</div>`;
+container.appendChild(div);
+},
+eliminarHecho(idx) { const el = document.getElementById(`hecho-${idx}`); if (el) el.remove(); },
+agregarFactor() {
+this.factorCount++;
+const container = document.getElementById('londres-factores-container');
+const idx = this.factorCount;
+const catOpts = CATEGORIAS_FACTORES.map(c => `<option value="${c}">${c}</option>`).join('');
+const fuenteOpts = FUENTES_INFO_HECHOS.map(f => `<option value="${f}">${f}</option>`).join('');
+const div = document.createElement('div');
+div.className = 'factor-item';
+div.id = `factor-${idx}`;
+div.innerHTML = `<div class="factor-item-header"><strong>Factor Contributivo #${idx}</strong><button type="button" class="btn btn-danger" onclick="LondonModule.eliminarFactor(${idx})">🗑️</button></div>
+<div class="form-grid">
+<div class="form-group"><label>Categoría <span class="required">*</span></label><select class="london-factor-categoria"><option value="">Seleccionar...</option>${catOpts}</select></div>
+<div class="form-group"><label>Nivel de incidencia <span class="required">*</span></label><select class="london-factor-incidencia"><option value="">Seleccionar...</option><option value="Alto">Alto</option><option value="Medio">Medio</option><option value="Bajo">Bajo</option></select></div>
+<div class="form-group"><label>Evidencia o fuente</label><select class="london-factor-evidencia"><option value="">Seleccionar...</option>${fuenteOpts}</select></div>
+<div class="form-group full-width"><label>Factor contributivo identificado</label><textarea class="london-factor-descripcion" placeholder="Describa la condición..."></textarea></div>
+<div class="form-group full-width"><label>Descripción del hallazgo</label><textarea class="london-factor-hallazgo" placeholder="Explique cómo el factor contribuyó..."></textarea></div>
+<div class="form-group full-width"><label>Observaciones</label><input type="text" class="london-factor-obs" placeholder="Observaciones..."></div>
+</div>`;
+container.appendChild(div);
+},
+eliminarFactor(idx) { const el = document.getElementById(`factor-${idx}`); if (el) el.remove(); },
+agregarPorques() {
+this.porquesCount++;
+const container = document.getElementById('londres-porques-container');
+const idx = this.porquesCount;
+const fuenteOpts = FUENTES_INFO_HECHOS.map(f => `<option value="${f}">${f}</option>`).join('');
+const relacionOpts = '<option value="">Seleccionar...</option><option value="Directa">Directa</option><option value="Indirecta">Indirecta</option><option value="Contribuyente">Contribuyente</option><option value="Condicionante">Condicionante</option><option value="Por confirmar">Por confirmar</option>';
+const div = document.createElement('div');
+div.className = 'cinco-porques';
+div.id = `porques-${idx}`;
+div.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><h5>🔍 Análisis de 5 Porqués #${idx}</h5><button type="button" class="btn btn-danger" onclick="LondonModule.eliminarPorques(${idx})">🗑️</button></div>
+<div class="form-grid">
+<div class="form-group full-width"><label>Factor contributivo priorizado <span class="required">*</span></label><textarea class="london-pq-factor" placeholder="Factor relevante que será profundizado..."></textarea></div>
+</div>
+<div class="porque-row"><label>¿Por qué 1?</label><textarea class="london-pq-1" placeholder="¿Por qué ocurrió?..."></textarea></div>
+<div class="porque-row"><label>¿Por qué 2?</label><textarea class="london-pq-2" placeholder="¿Por qué ocurrió?..."></textarea></div>
+<div class="porque-row"><label>¿Por qué 3?</label><textarea class="london-pq-3" placeholder="¿Por qué ocurrió?..."></textarea></div>
+<div class="porque-row"><label>¿Por qué 4?</label><textarea class="london-pq-4" placeholder="¿Por qué ocurrió?..."></textarea></div>
+<div class="porque-row"><label>¿Por qué 5?</label><textarea class="london-pq-5" placeholder="¿Por qué ocurrió?..."></textarea></div>
+<div class="form-grid" style="margin-top:10px;">
+<div class="form-group full-width"><label>Causa raíz identificada <span class="required">*</span></label><textarea class="london-pq-causa-raiz" placeholder="Causa sistémica sobre la cual se puede intervenir..."></textarea></div>
+<div class="form-group"><label>Evidencia que la sustenta</label><select class="london-pq-evidencia"><option value="">Seleccionar...</option>${fuenteOpts}</select></div>
+<div class="form-group"><label>Relación con el problema trazador</label><select class="london-pq-relacion">${relacionOpts}</select></div>
+</div>`;
+container.appendChild(div);
+},
+eliminarPorques(idx) { const el = document.getElementById(`porques-${idx}`); if (el) el.remove(); },
+agregarIntervencion() {
+this.intervencionCount++;
+const container = document.getElementById('londres-intervenciones-container');
+const idx = this.intervencionCount;
+const tipoOpts = TIPOS_INTERVENCION.map(t => `<option value="${t}">${t}</option>`).join('');
+const prioOpts = PRIORIDADES_INTERVENCION.map(p => `<option value="${p}">${p}</option>`).join('');
+const div = document.createElement('div');
+div.className = 'intervencion-row';
+div.id = `intervencion-${idx}`;
+div.innerHTML = `<div class="form-group"><label>Tipo de intervención</label><select class="london-int-tipo"><option value="">Seleccionar...</option>${tipoOpts}</select></div>
+<div class="form-group"><label>Responsable sugerido</label><input type="text" class="london-int-responsable" placeholder="Cargo, equipo o área..."></div>
+<div class="form-group"><label>Prioridad</label><select class="london-int-prioridad"><option value="">Seleccionar...</option>${prioOpts}</select></div>
+<div class="form-group"><label>Observaciones <button type="button" class="btn btn-danger" style="margin-left:8px;padding:2px 8px;font-size:0.75rem;" onclick="LondonModule.eliminarIntervencion(${idx})">🗑️</button></label><input type="text" class="london-int-obs" placeholder="Observaciones..."></div>`;
+container.appendChild(div);
+},
+eliminarIntervencion(idx) { const el = document.getElementById(`intervencion-${idx}`); if (el) el.remove(); },
+recopilarHechos() {
+const hechos = [];
+document.querySelectorAll('#londres-hechos-container .hecho-item').forEach(item => {
+const momento = item.querySelector('.london-hecho-momento').value;
+const hecho = item.querySelector('.london-hecho-descripcion').value.trim();
+if (momento || hecho) {
+hechos.push({
+momento, hecho,
+fuente: item.querySelector('.london-hecho-fuente').value,
+barreraExistente: item.querySelector('.london-hecho-barrera-ex').value,
+barreraFunciono: item.querySelector('.london-hecho-barrera-func').value,
+barreraFallo: item.querySelector('.london-hecho-barrera-falla').value,
+observaciones: item.querySelector('.london-hecho-obs').value.trim()
+});
+}
+});
+return hechos;
+},
+recopilarFactores() {
+const factores = [];
+document.querySelectorAll('#londres-factores-container .factor-item').forEach(item => {
+const categoria = item.querySelector('.london-factor-categoria').value;
+const factor = item.querySelector('.london-factor-descripcion').value.trim();
+if (categoria || factor) {
+factores.push({
+categoria, factor,
+incidencia: item.querySelector('.london-factor-incidencia').value,
+evidencia: item.querySelector('.london-factor-evidencia').value,
+hallazgo: item.querySelector('.london-factor-hallazgo').value.trim(),
+observaciones: item.querySelector('.london-factor-obs').value.trim()
+});
+}
+});
+return factores;
+},
+recopilarPorques() {
+const porques = [];
+document.querySelectorAll('#londres-porques-container .cinco-porques').forEach(item => {
+const factor = item.querySelector('.london-pq-factor').value.trim();
+const causaRaiz = item.querySelector('.london-pq-causa-raiz').value.trim();
+if (factor || causaRaiz) {
+porques.push({
+factor,
+pq1: item.querySelector('.london-pq-1').value.trim(),
+pq2: item.querySelector('.london-pq-2').value.trim(),
+pq3: item.querySelector('.london-pq-3').value.trim(),
+pq4: item.querySelector('.london-pq-4').value.trim(),
+pq5: item.querySelector('.london-pq-5').value.trim(),
+causaRaiz,
+evidencia: item.querySelector('.london-pq-evidencia').value,
+relacion: item.querySelector('.london-pq-relacion').value
+});
+}
+});
+return porques;
+},
+recopilarIntervenciones() {
+const intervenciones = [];
+document.querySelectorAll('#londres-intervenciones-container .intervencion-row').forEach(item => {
+const tipo = item.querySelector('.london-int-tipo').value;
+const responsable = item.querySelector('.london-int-responsable').value.trim();
+if (tipo || responsable) {
+intervenciones.push({
+tipo, responsable,
+prioridad: item.querySelector('.london-int-prioridad').value,
+observaciones: item.querySelector('.london-int-obs').value.trim()
+});
+}
+});
+return intervenciones;
+},
+manejarSubmit(e) {
+e.preventDefault();
+const hid = parseInt(document.getElementById('londres-selector-trazador').value);
+if (!hid) { this.mostrarMensaje('⚠️ Seleccione un problema trazador', 'error'); return; }
+const h = StorageModule.obtenerHanlon(hid);
+const p = StorageModule.obtenerParticipante(h.participanteId);
+const m = StorageModule.obtenerMorbilidad(h.morbilidadId);
+const analisis = {
+participanteId: h.participanteId, hanlonId: hid,
+region: p.region, municipio: p.municipio, entidad: p.institucion,
+servicio: h.servicioHospitalario || '', problemaTrazador: m ? m.causaMorbilidad : '',
+puntajeHanlon: h.puntajeFinal,
+fecha: document.getElementById('londres-fecha').value,
+responsable: document.getElementById('londres-responsable').value.trim(),
+equipo: document.getElementById('londres-equipo').value.trim(),
+justificacion: document.getElementById('londres-justificacion').value.trim(),
+fuenteSeleccion: document.getElementById('londres-fuente-seleccion').value,
+servicioProceso: document.getElementById('londres-servicio-proceso').value.trim(),
+tipoCaso: document.getElementById('londres-tipo-caso').value,
+hechos: this.recopilarHechos(),
+factores: this.recopilarFactores(),
+cincoPorques: this.recopilarPorques(),
+intervenciones: this.recopilarIntervenciones()
+};
+StorageModule.agregarLondres(analisis);
+this.mostrarMensaje('✅ Análisis del Protocolo de Londres guardado exitosamente', 'success');
+this.limpiarFormulario();
+this.mostrarLondresDeTrazador(hid);
+ConsultaModule.actualizarParticipantes();
+ConsultaModule.actualizarLondres();
+EstadisticasModule.actualizar();
+},
+limpiarFormulario() {
+document.getElementById('londres-fecha').value = '';
+document.getElementById('londres-responsable').value = '';
+document.getElementById('londres-equipo').value = '';
+document.getElementById('londres-justificacion').value = '';
+document.getElementById('londres-fuente-seleccion').value = '';
+document.getElementById('londres-servicio-proceso').value = '';
+document.getElementById('londres-tipo-caso').value = '';
+document.getElementById('londres-hechos-container').innerHTML = '';
+document.getElementById('londres-factores-container').innerHTML = '';
+document.getElementById('londres-porques-container').innerHTML = '';
+document.getElementById('londres-intervenciones-container').innerHTML = '';
+this.hechoCount = 0; this.factorCount = 0; this.porquesCount = 0; this.intervencionCount = 0;
+this.agregarHecho(); this.agregarFactor(); this.agregarPorques(); this.agregarIntervencion();
+},
+eliminar(id, hid) {
+if (confirm('¿Eliminar este análisis?')) {
+StorageModule.eliminarLondres(id);
+this.mostrarLondresDeTrazador(hid);
+ConsultaModule.actualizarParticipantes();
+ConsultaModule.actualizarLondres();
+EstadisticasModule.actualizar();
+}
+},
+mostrarMensaje(t, tipo) {
+const s = document.getElementById('status-londres');
+s.textContent = t; s.className = `status-message ${tipo}`; s.style.display = 'block';
+setTimeout(() => s.style.display = 'none', 4000);
+}
+};
+
+// ===== MÓDULO OFERTA PIC =====
+const PicModule = {
+KEY_PIC: 'mesa_tecnica_pic',
+init() {
+document.getElementById('form-pic').addEventListener('submit', e => this.manejarSubmit(e));
+document.getElementById('pic-selector-region').addEventListener('change', () => this.actualizarSelectorParticipantes());
+document.getElementById('pic-selector-municipio').addEventListener('change', () => this.actualizarSelectorParticipantes());
+document.getElementById('pic-selector-participante').addEventListener('change', e => { this.actualizarSelectorTrazador(e.target.value); this.mostrarInfoParticipante(e.target.value); });
+document.getElementById('pic-selector-trazador').addEventListener('change', e => this.mostrarInfoTrazador(e.target.value));
+// Calculadora de brecha
+document.getElementById('pic-metas-planificadas').addEventListener('input', () => this.calcularBrecha());
+document.getElementById('pic-metas-alcanzadas').addEventListener('input', () => this.calcularBrecha());
+},
+actualizarSelectorParticipantes() {
+const region = document.getElementById('pic-selector-region').value;
+const municipio = document.getElementById('pic-selector-municipio').value;
+const sel = document.getElementById('pic-selector-participante');
+cargarParticipantesEnSelector(region, municipio, sel);
+},
+actualizarSelectorTrazador(pid) {
+const sel = document.getElementById('pic-selector-trazador');
+sel.innerHTML = ''; sel.disabled = true;
+if (!pid) { sel.innerHTML = '<option value="">Primero seleccione un participante...</option>'; return; }
+const hanlon = StorageModule.obtenerHanlonPorParticipante(parseInt(pid)).filter(h => h.trazador === 'Sí');
+if (hanlon.length === 0) { sel.innerHTML = '<option value="">Sin problemas trazadores</option>'; return; }
+sel.disabled = false;
+sel.innerHTML = '<option value="">Seleccionar problema trazador...</option>';
+hanlon.forEach(h => {
+const m = StorageModule.obtenerMorbilidad(h.morbilidadId);
+sel.innerHTML += `<option value="${h.id}">${m ? m.causaMorbilidad : ''} - ${h.puntajeFinal}</option>`;
+});
+},
+mostrarInfoParticipante(pid) {
+const info = document.getElementById('pic-trazador-info');
+if (!pid) { info.classList.remove('active'); info.innerHTML = ''; return; }
+const p = StorageModule.obtenerParticipante(parseInt(pid));
+if (!p) return;
+info.innerHTML = `<p><strong>Nombre:</strong> ${p.nombres}</p><p><strong>Institución:</strong> ${p.institucion}</p>`;
+info.classList.add('active');
+this.mostrarPicDeTrazador(null);
+},
+mostrarInfoTrazador(hid) {
+const info = document.getElementById('pic-trazador-info');
+if (!hid) { this.mostrarPicDeTrazador(null); return; }
+const h = StorageModule.obtenerHanlon(parseInt(hid));
+const p = StorageModule.obtenerParticipante(h.participanteId);
+const m = StorageModule.obtenerMorbilidad(h.morbilidadId);
+info.innerHTML = `<p><strong>Participante:</strong> ${p.nombres}</p><p><strong>Problema Trazador:</strong> ${m ? m.causaMorbilidad : ''}</p>`;
+info.classList.add('active');
+this.mostrarPicDeTrazador(parseInt(hid));
+},
+mostrarPicDeTrazador(hid) {
+const c = document.getElementById('pic-lista');
+if (!hid) { c.innerHTML = '<div class="empty-state"><div class="icon">📭</div><p>Seleccione un problema trazador</p></div>'; return; }
+const pic = this.obtenerPicPorHanlon(hid);
+if (pic.length === 0) { c.innerHTML = '<div class="empty-state"><div class="icon">📭</div><p>Sin servicios PIC</p></div>'; return; }
+c.innerHTML = pic.map(x => `<div class="morbilidad-item"><div class="morbilidad-item-header"><strong>${x.tipoServicio} - ${x.nombreServicio}</strong><button class="btn btn-danger" onclick="PicModule.eliminar(${x.id}, ${hid})">🗑️</button></div><p><strong>Población:</strong> ${x.poblacion}</p></div>`).join('');
+},
+calcularBrecha() {
+const plan = parseFloat(document.getElementById('pic-metas-planificadas').value);
+const alc = parseFloat(document.getElementById('pic-metas-alcanzadas').value);
+if (!isNaN(plan) && !isNaN(alc)) { document.getElementById('pic-brecha').value = (plan - alc).toFixed(2); }
+else { document.getElementById('pic-brecha').value = ''; }
+},
+manejarSubmit(e) {
+e.preventDefault();
+const hid = parseInt(document.getElementById('pic-selector-trazador').value);
+if (!hid) { this.mostrarMensaje('⚠️ Seleccione trazador', 'error'); return; }
+const h = StorageModule.obtenerHanlon(hid);
+const pic = {
+participanteId: h.participanteId,
+hanlonId: hid,
+tipoServicio: document.getElementById('pic-tipo-servicio').value,
+nombreServicio: document.getElementById('pic-nombre-servicio').value.trim(),
+poblacion: document.getElementById('pic-poblacion').value.trim(),
+metasPlanificadas: document.getElementById('pic-metas-planificadas').value.trim(),
+metasAlcanzadas: document.getElementById('pic-metas-alcanzadas').value.trim(),
+brecha: document.getElementById('pic-brecha').value,
+responsable: document.getElementById('pic-responsable').value.trim(),
+observaciones: document.getElementById('pic-observaciones').value.trim()
+};
+this.guardarPic(pic);
+this.mostrarMensaje('✅ Servicio PIC guardado', 'success');
+e.target.reset();
+this.mostrarPicDeTrazador(hid);
+},
+guardarPic(pic) {
+const datos = this.obtenerPic();
+pic.id = Date.now();
+pic.fechaRegistro = new Date().toISOString();
+datos.push(pic);
+localStorage.setItem(this.KEY_PIC, JSON.stringify(datos));
+},
+obtenerPic() {
+const d = localStorage.getItem(this.KEY_PIC);
+return d ? JSON.parse(d) : [];
+},
+obtenerPicPorHanlon(hid) {
+return this.obtenerPic().filter(p => p.hanlonId === hid);
+},
+eliminar(id, hid) {
+if (confirm('¿Eliminar?')) {
+const datos = this.obtenerPic().filter(p => p.id !== id);
+localStorage.setItem(this.KEY_PIC, JSON.stringify(datos));
+this.mostrarPicDeTrazador(hid);
+}
+},
+mostrarMensaje(t, tipo) {
+const s = document.getElementById('status-pic');
+s.textContent = t; s.className = `status-message ${tipo}`; s.style.display = 'block';
+setTimeout(() => s.style.display = 'none', 3000);
+}
+};
+
+// ===== MÓDULO DE CONSULTA =====
+const ConsultaModule = {
+init() {
+document.getElementById('filtro-region').addEventListener('change', () => this.actualizarParticipantes());
+document.getElementById('filtro-municipio').addEventListener('change', () => this.actualizarParticipantes());
+document.getElementById('filtro-rol').addEventListener('change', () => this.actualizarParticipantes());
+document.getElementById('filtro-nombre').addEventListener('input', () => this.actualizarParticipantes());
+document.getElementById('btn-exportar').addEventListener('click', () => this.exportarJSON('participantes'));
+document.getElementById('btn-exportar-csv').addEventListener('click', () => this.exportarCSV('participantes'));
+document.getElementById('filtro-promocion-momento').addEventListener('change', () => this.actualizarPromocion());
+document.getElementById('filtro-promocion-cumplimiento').addEventListener('change', () => this.actualizarPromocion());
+document.getElementById('filtro-promocion-criticidad').addEventListener('change', () => this.actualizarPromocion());
+document.getElementById('filtro-promocion-brecha').addEventListener('input', () => this.actualizarPromocion());
+document.getElementById('btn-exportar-promocion').addEventListener('click', () => this.exportarJSON('promocion'));
+document.getElementById('btn-exportar-promocion-csv').addEventListener('click', () => this.exportarCSV('promocion'));
+document.getElementById('filtro-sintesis-momento').addEventListener('change', () => this.actualizarSintesis());
+document.getElementById('filtro-sintesis-determinante').addEventListener('change', () => this.actualizarSintesis());
+document.getElementById('btn-exportar-sintesis').addEventListener('click', () => this.exportarJSON('sintesis'));
+document.getElementById('btn-exportar-sintesis-csv').addEventListener('click', () => this.exportarCSV('sintesis'));
+document.getElementById('filtro-londres-region').addEventListener('change', () => this.actualizarLondres());
+document.getElementById('filtro-londres-municipio').addEventListener('change', () => this.actualizarLondres());
+document.getElementById('filtro-londres-responsable').addEventListener('input', () => this.actualizarLondres());
+document.getElementById('btn-exportar-londres').addEventListener('click', () => this.exportarJSON('londres'));
+document.getElementById('btn-exportar-londres-csv').addEventListener('click', () => this.exportarCSV('londres'));
+this.actualizarParticipantes();
+this.actualizarPromocion();
+this.actualizarSintesis();
+this.actualizarLondres();
+},
+actualizarParticipantes() {
+const fr = document.getElementById('filtro-region').value;
+const fm = document.getElementById('filtro-municipio').value;
+const frol = document.getElementById('filtro-rol').value;
+const fn = document.getElementById('filtro-nombre').value.toLowerCase();
+let d = StorageModule.obtenerParticipantes();
+if (fr !== 'todas') d = d.filter(i => i.region === fr);
+if (fm !== 'todos') d = d.filter(i => i.municipio === fm);
+if (frol !== 'todos') d = d.filter(i => i.rolMesa === frol);
+if (fn) d = d.filter(i => i.nombres.toLowerCase().includes(fn));
+const tb = document.getElementById('tbody-registros');
+if (d.length === 0) { tb.innerHTML = '<tr><td colspan="17"><div class="empty-state"><div class="icon">📭</div><p>Sin registros</p></div></td></tr>'; return; }
+tb.innerHTML = d.map(i => {
+const mor = StorageModule.obtenerMorbilidadesPorParticipante(i.id).length;
+const han = StorageModule.obtenerHanlonPorParticipante(i.id).length;
+const dss = StorageModule.obtenerDSSPorParticipante(i.id).length;
+const rut = StorageModule.obtenerRutaPorParticipante(i.id).length;
+const pro = StorageModule.obtenerPromocionPorParticipante(i.id).length;
+const sin = StorageModule.obtenerSintesisPorParticipante(i.id).length;
+const lon = StorageModule.obtenerLondresPorParticipante(i.id).length;
+return `<tr><td><span class="badge badge-region">${this.esc(i.region)}</span></td><td><span class="badge badge-municipio">${this.esc(i.municipio)}</span></td><td>${this.esc(i.rolMesa)}</td><td>${this.esc(i.nombres)}</td><td>${i.tipoDoc}: ${this.esc(i.numeroDoc)}</td><td>${this.esc(i.cargo)}</td><td>${this.esc(i.institucion)}</td><td>${this.esc(i.telefono)}</td><td>${this.esc(i.correo)}</td><td><span class="badge badge-servicio">${mor}</span></td><td><span class="badge badge-prioridad">${han}</span></td><td><span class="badge badge-dss-proximal">${dss}</span></td><td><span class="badge" style="background:#f0e8fd;color:#C8102E;">${rut}</span></td><td><span class="badge" style="background:#e8f4fd;color:#0B4F9E;">${pro}</span></td><td><span class="badge" style="background:#fff3cd;color:#FCE803;">${sin}</span></td><td><span class="badge badge-london">${lon}</span></td><td><button class="btn btn-danger" onclick="ConsultaModule.eliminarParticipante(${i.id})">🗑️</button></td></tr>`;
+}).join('');
+},
+actualizarPromocion() {
+const fc = document.getElementById('filtro-promocion-cumplimiento').value;
+const fcr = document.getElementById('filtro-promocion-criticidad').value;
+let d = StorageModule.obtenerPromocion();
+if (fc !== 'todos') d = d.filter(i => i.cumplimiento === fc);
+if (fcr !== 'todos') d = d.filter(i => i.criticidad === fcr);
+const tb = document.getElementById('tbody-promocion');
+if (d.length === 0) { tb.innerHTML = '<tr><td colspan="12"><div class="empty-state"><div class="icon">📭</div><p>Sin registros</p></div></td></tr>'; return; }
+tb.innerHTML = d.map(i => {
+const p = StorageModule.obtenerParticipante(i.participanteId);
+const h = StorageModule.obtenerHanlon(i.hanlonId);
+const m = h ? StorageModule.obtenerMorbilidad(h.morbilidadId) : null;
+if (!p) return '';
+return `<tr><td>${this.esc(p.nombres)}</td><td>${this.esc(p.region)}</td><td>${this.esc(p.municipio)}</td><td>${m ? this.esc(m.causaMorbilidad) : 'N/A'}</td><td>${this.esc(i.momento)}</td><td>${this.esc(i.atencion)}</td><td>${this.esc(i.actividad)}</td><td>${this.esc(i.cumplimiento)}</td><td>${this.esc(i.criticidad)}</td><td>${this.esc(i.barrera)}</td><td>${this.esc(i.oportunidad)}</td><td><button class="btn btn-danger" onclick="ConsultaModule.eliminarPromocion(${i.id})">🗑️</button></td></tr>`;
+}).join('');
+},
+actualizarSintesis() {
+let d = StorageModule.obtenerSintesis();
+const tb = document.getElementById('tbody-sintesis');
+if (d.length === 0) { tb.innerHTML = '<tr><td colspan="11"><div class="empty-state"><div class="icon">📭</div><p>Sin registros</p></div></td></tr>'; return; }
+tb.innerHTML = d.map(i => {
+const p = StorageModule.obtenerParticipante(i.participanteId);
+if (!p) return '';
+return `<tr><td>${this.esc(p.nombres)}</td><td>${this.esc(p.region)}</td><td>${this.esc(p.municipio)}</td><td>${this.esc(i.causaMorbilidad)}</td><td>${this.esc(i.brecha)}</td><td>${this.esc(i.momento)}</td><td>${this.esc(i.determinante)}</td><td>${this.esc(i.relacion)}</td><td>${this.esc(i.oportunidad)}</td><td>${this.esc(i.londres)}</td><td><button class="btn btn-danger" onclick="ConsultaModule.eliminarSintesis(${i.id})">🗑️</button></td></tr>`;
+}).join('');
+},
+actualizarLondres() {
+const fr = document.getElementById('filtro-londres-region').value;
+const fm = document.getElementById('filtro-londres-municipio').value;
+const fres = document.getElementById('filtro-londres-responsable').value.toLowerCase();
+let d = StorageModule.obtenerLondres();
+if (fr !== 'todas') d = d.filter(i => i.region === fr);
+if (fm !== 'todos') d = d.filter(i => i.municipio === fm);
+if (fres) d = d.filter(i => (i.responsable || '').toLowerCase().includes(fres));
+const tb = document.getElementById('tbody-londres');
+if (d.length === 0) { tb.innerHTML = '<tr><td colspan="13"><div class="empty-state"><div class="icon">📭</div><p>Sin análisis registrados</p></div></td></tr>'; return; }
+tb.innerHTML = d.map(i => {
+return `<tr>
+<td>${this.esc(i.fecha)}</td>
+<td><span class="badge badge-region">${this.esc(i.region)}</span></td>
+<td><span class="badge badge-municipio">${this.esc(i.municipio)}</span></td>
+<td>${this.esc(i.entidad)}</td>
+<td><span class="badge badge-morbilidad">${this.esc(i.problemaTrazador)}</span></td>
+<td><span class="puntaje-display">${i.puntajeHanlon}</span></td>
+<td>${this.esc(i.responsable)}</td>
+<td>${this.esc(i.equipo)}</td>
+<td><span class="badge badge-servicio">${(i.hechos||[]).length}</span></td>
+<td><span class="badge badge-london">${(i.factores||[]).length}</span></td>
+<td><span class="badge badge-incidencia-alto">${(i.cincoPorques||[]).length}</span></td>
+<td><span class="badge badge-cumple">${(i.intervenciones||[]).length}</span></td>
+<td><button class="btn btn-danger" onclick="ConsultaModule.eliminarLondres(${i.id})">🗑️</button></td>
+</tr>`;
+}).join('');
+},
+eliminarParticipante(id) {
+if (confirm('¿Eliminar participante y todos sus registros?')) {
+StorageModule.eliminarParticipante(id);
+this.actualizarParticipantes();
+this.actualizarPromocion();
+this.actualizarSintesis();
+this.actualizarLondres();
+actualizarTodosLosSelectoresParticipantes();
+EstadisticasModule.actualizar();
+}
+},
+eliminarPromocion(id) { if (confirm('¿Eliminar?')) { StorageModule.eliminarPromocion(id); this.actualizarPromocion(); EstadisticasModule.actualizar(); } },
+eliminarSintesis(id) { if (confirm('¿Eliminar?')) { StorageModule.eliminarSintesis(id); this.actualizarSintesis(); EstadisticasModule.actualizar(); } },
+eliminarLondres(id) { if (confirm('¿Eliminar análisis de Londres?')) { StorageModule.eliminarLondres(id); this.actualizarLondres(); EstadisticasModule.actualizar(); } },
+exportarJSON(tipo) {
+let datos = [];
+if (tipo === 'participantes') datos = StorageModule.obtenerParticipantes();
+else if (tipo === 'promocion') datos = StorageModule.obtenerPromocion();
+else if (tipo === 'sintesis') datos = StorageModule.obtenerSintesis();
+else if (tipo === 'londres') datos = StorageModule.obtenerLondres();
+if (datos.length === 0) { alert('Sin datos'); return; }
+const blob = new Blob([JSON.stringify(datos, null, 2)], { type: 'application/json' });
+const a = document.createElement('a');
+a.href = URL.createObjectURL(blob);
+a.download = `${tipo}_${new Date().toISOString().split('T')[0]}.json`;
+a.click();
+},
+exportarCSV(tipo) {
+let datos = [], headers = [];
+if (tipo === 'participantes') { datos = StorageModule.obtenerParticipantes(); headers = ['Región', 'Municipio', 'Rol', 'Nombres', 'Tipo Doc', 'Número Doc', 'Cargo', 'Institución', 'Dependencia', 'Teléfono', 'Correo', 'Observaciones']; }
+else if (tipo === 'promocion') { datos = StorageModule.obtenerPromocion(); headers = ['Participante', 'Región', 'Municipio', 'Causa', 'Momento', 'Atención', 'Actividad', 'Cumplimiento', 'Criticidad', 'Barrera', 'Oportunidad']; }
+else if (tipo === 'sintesis') { datos = StorageModule.obtenerSintesis(); headers = ['Participante', 'Región', 'Municipio', 'Causa', 'Brecha', 'Momento', 'Determinante', 'Relación', 'Oportunidad', 'Insumo Londres']; }
+else if (tipo === 'londres') { datos = StorageModule.obtenerLondres(); headers = ['Fecha', 'Región', 'Municipio', 'Entidad', 'Problema Trazador', 'Puntaje Hanlon', 'Responsable', 'Equipo', 'Justificación', 'No. Hechos', 'No. Factores', 'No. Causas Raíz', 'No. Intervenciones']; }
+if (datos.length === 0) { alert('Sin datos'); return; }
+let csv = headers.join(',') + '\n';
+datos.forEach(i => {
+let row = [];
+if (tipo === 'participantes') row = [i.region, i.municipio, i.rolMesa, i.nombres, i.tipoDoc, i.numeroDoc, i.cargo, i.institucion, i.dependencia, i.telefono, i.correo, i.observaciones];
+else if (tipo === 'promocion') { const p = StorageModule.obtenerParticipante(i.participanteId); const h = StorageModule.obtenerHanlon(i.hanlonId); const m = h ? StorageModule.obtenerMorbilidad(h.morbilidadId) : null; row = [p?p.nombres:'', p?p.region:'', p?p.municipio:'', m?m.causaMorbilidad:'', i.momento, i.atencion, i.actividad, i.cumplimiento, i.criticidad, i.barrera, i.oportunidad]; }
+else if (tipo === 'sintesis') { const p = StorageModule.obtenerParticipante(i.participanteId); row = [p?p.nombres:'', p?p.region:'', p?p.municipio:'', i.causaMorbilidad, i.brecha, i.momento, i.determinante, i.relacion, i.oportunidad, i.londres]; }
+else if (tipo === 'londres') { row = [i.fecha, i.region, i.municipio, i.entidad, i.problemaTrazador, i.puntajeHanlon, i.responsable, i.equipo, i.justificacion, (i.hechos||[]).length, (i.factores||[]).length, (i.cincoPorques||[]).length, (i.intervenciones||[]).length]; }
+csv += row.map(c => `"${String(c||'').replace(/"/g,'""')}"`).join(',') + '\n';
+});
+const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8;' });
+const a = document.createElement('a');
+a.href = URL.createObjectURL(blob);
+a.download = `${tipo}_${new Date().toISOString().split('T')[0]}.csv`;
+a.click();
+},
+esc(t) { const d = document.createElement('div'); d.textContent = t || ''; return d.innerHTML; }
+};
+
+// ===== MÓDULO DE ESTADÍSTICAS =====
+const EstadisticasModule = {
+init() { this.actualizar(); },
+actualizar() {
+const sp = StorageModule.obtenerEstadisticasParticipantes();
+const sm = StorageModule.obtenerEstadisticasMorbilidad();
+const sh = StorageModule.obtenerEstadisticasHanlon();
+const sd = StorageModule.obtenerEstadisticasDSS();
+const sr = StorageModule.obtenerEstadisticasRuta();
+const spm = StorageModule.obtenerEstadisticasPromocion();
+const sl = StorageModule.obtenerEstadisticasLondres();
+document.getElementById('stat-total').textContent = sp.total;
+document.getElementById('stat-regiones').textContent = sp.regiones.size;
+document.getElementById('stat-municipios').textContent = sp.municipios.size;
+document.getElementById('stat-instituciones').textContent = sp.instituciones.size;
+document.getElementById('stat-total-morbilidad').textContent = sm.total;
+document.getElementById('stat-servicios').textContent = sm.servicios.size;
+document.getElementById('stat-causas').textContent = sm.causas.size;
+document.getElementById('stat-total-casos').textContent = sm.totalCasos;
+document.getElementById('stat-total-hanlon').textContent = sh.total;
+document.getElementById('stat-trazadores').textContent = sh.trazadores;
+document.getElementById('stat-puntaje-promedio').textContent = sh.puntajePromedio;
+document.getElementById('stat-puntaje-maximo').textContent = sh.puntajeMaximo;
+document.getElementById('stat-total-dss').textContent = sd.total;
+document.getElementById('stat-dss-estructurales').textContent = sd.estructurales;
+document.getElementById('stat-dss-intermedios').textContent = sd.intermedios;
+document.getElementById('stat-dss-proximales').textContent = sd.proximales;
+document.getElementById('stat-total-ruta').textContent = sr.total;
+document.getElementById('stat-ruta-cumple').textContent = sr.cumple;
+document.getElementById('stat-ruta-parcial').textContent = sr.parcial;
+document.getElementById('stat-ruta-no-cumple').textContent = sr.noCumple;
+document.getElementById('stat-total-promocion').textContent = spm.total;
+document.getElementById('stat-promocion-cumple').textContent = spm.cumple;
+document.getElementById('stat-promocion-parcial').textContent = spm.parcial;
+document.getElementById('stat-promocion-no-cumple').textContent = spm.noCumple;
+document.getElementById('stat-total-londres').textContent = sl.total;
+document.getElementById('stat-londres-hechos').textContent = sl.totalHechos;
+document.getElementById('stat-londres-factores').textContent = sl.totalFactores;
+document.getElementById('stat-londres-causas').textContent = sl.totalCausasRaiz;
+this.renderLista('stats-londres-categorias', sl.porCategoria, 'factores');
+this.renderLista('stats-regiones', sp.porRegion, 'participantes');
+},
+renderLista(id, data, label) {
+const c = document.getElementById(id);
+if (!c) return;
+if (Object.keys(data).length === 0) { c.innerHTML = '<p style="color:#999;text-align:center;">Sin datos</p>'; return; }
+c.innerHTML = Object.entries(data).sort((a,b) => b[1]-a[1]).map(([k,v]) => `<div class="region-stat-item"><span>${k}</span><span class="count">${v} ${label}</span></div>`).join('');
+}
+};
+
+// ===== CONTROL DE TABS =====
+document.querySelectorAll('.tab').forEach(tab => {
+tab.addEventListener('click', () => {
+document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+document.querySelectorAll('.module').forEach(m => m.classList.remove('active'));
+tab.classList.add('active');
+document.getElementById(`modulo-${tab.dataset.tab}`).classList.add('active');
+});
+});
+
+// ===== CONTROL DE SUB-TABS =====
+document.querySelectorAll('.sub-tab').forEach(tab => {
+tab.addEventListener('click', () => {
+const parent = tab.closest('.module');
+parent.querySelectorAll('.sub-tab').forEach(t => t.classList.remove('active'));
+parent.querySelectorAll('.sub-module').forEach(m => m.classList.remove('active'));
+tab.classList.add('active');
+document.getElementById(`sub-modulo-${tab.dataset.subtab}`).classList.add('active');
+});
+});
+
+// ===== INICIALIZACIÓN =====
+document.addEventListener('DOMContentLoaded', () => {
+RegionesModule.init();
+RegistroModule.init();
+MorbilidadModule.init();
+HanlonModule.init();
+DSSModule.init();
+RutaModule.init();
+PromocionModule.init();
+SintesisModule.init();
+LondonModule.init();
+PicModule.init();
+ConsultaModule.init();
+EstadisticasModule.init();
+
+// CARGA INICIAL: cargar todos los participantes en todos los selectores
+actualizarTodosLosSelectoresParticipantes();
+});
+</script>
 </body>
 </html>
+
