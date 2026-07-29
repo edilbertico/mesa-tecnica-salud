@@ -115,4 +115,7 @@ document.addEventListener('DOMContentLoaded', () => {
   RegionesModule.init();
   RegistroModule.init();
   actualizarTodosLosSelectoresParticipantes();
+  if (typeof MorbilidadModule !== 'undefined') {
+    MorbilidadModule.init();
+  }
 });
